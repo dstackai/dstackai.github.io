@@ -4945,6 +4945,38 @@ Below are examples for running `Qwen/Qwen3.8-Flash-Next` with SMG and `zai-org/G
 
     </div>
 
+??? info "No CPU-node fleets"
+    When your fleet does not have a dedicated CPU-only node to host a standalone router, you can co-locate the router with
+    a worker in a GPU replica group. If you are using the SMG router and the router and a worker are in the same replica
+    group, that worker must be registered with the router manually using `--worker-urls`. To register the worker manually,
+    pass its URL when launching the router:
+
+    ```yaml
+    groups:
+      - replicas: 1
+        commands:
+          - pip install smg
+          # Worker
+          - |
+            python -m sglang.launch_server \
+              --model-path $MODEL_ID \
+              --host 0.0.0.0 \
+              --port 30000 &
+          # Router
+          - |
+            smg launch \
+              --worker-urls http://localhost:30000 \
+              --host 0.0.0.0 \
+              --port 8000
+        router:
+          type: smg
+
+      - replicas: 2
+        # ...
+
+    port: 8000
+    ```
+
 [`groups`](../reference/dstack.yml/service.md#groups) and top-level [`replicas`](../reference/dstack.yml/service.md#replicas) are mutually exclusive. If `groups` is set, top-level `resources` is ignored. Set `resources` in each group.
 
 > Properties such as `regions`, `port`, `env` and some other cannot be configured per replica group. This support is coming soon.
@@ -4987,7 +5019,6 @@ Below is an example for running `zai-org/GLM-4.5-Air-FP8` on `H200`:
 
     groups:
       - replicas: 1
-        # For now the router group must have replicas: 1
         commands:
           - pip install smg
           - |
@@ -5239,6 +5270,7 @@ Here are cases where a service may need a [gateway](gateways.md):
 
 * To use [auto-scaling](#scaling) or [rate limits](#rate-limits)
 * To enable HTTPS for the endpoint and map it to your domain
+* To [export](exports.md#export-models) models to other projects or [meter tokens](gateways.md#meter-tokens)
 * If your service requires WebSockets
 * If your service cannot work with a [path prefix](#path-prefix)
 
@@ -5398,6 +5430,12 @@ See the [reference](../reference/dstack.yml/service.md#probes) for more probe co
 If the service runs a model with an OpenAI-compatible interface, you can set the [`model`](#model) property to make the model accessible through `dstack`'s chat UI on the `Models` page.
 In this case, `dstack` will use the service's `/v1/chat/completions` service.
 
+If you have a [gateway](gateways.md) created, the model is also accessible at the project's OpenAI-compatible model endpoint, `https://gateway.<gateway domain>/<project name>`, with a `dstack` user token as the API key.
+
+??? info "Limitations"
+    The model endpoint supports only `/models` and `/chat/completions`, and requests of up to 1MB.
+    For other routes or larger requests (e.g. with images), use the service endpoint.
+
 When `model` is set, `dstack` automatically configures [`probes`](#probes) to verify model health.
 To customize or disable this, set `probes` explicitly.
 
@@ -5431,8 +5469,7 @@ scales the service to 4 replicas.
 Setting the minimum number of replicas to `0` allows the service to scale down to zero when there are no requests.
 
 Each [replica group](#replica-groups) can set its own `replicas` range and `scaling` rules, so
-worker groups scale independently. For now, a group with [`router`](#router) must have
-`replicas: 1` and cannot be scaled.
+the router and worker groups scale independently.
 
 > The `scaling` property requires creating a [gateway](gateways.md).
 
@@ -5462,6 +5499,8 @@ rate_limits:
 The rps limit sets the max requests per second, tracked in milliseconds (e.g., `rps: 4` means 1 request every 250 ms). Use `burst` to allow short spikes while keeping the average within `rps`.
 
 Limits apply to the whole service (all replicas) and per client (by IP). Clients exceeding the limit get a 429 error.
+
+Requests to the project's [model endpoint](#model) are not limited per client.
 
 ??? info "Partitioning key"
     Instead of partitioning requests by client IP address,
@@ -6265,8 +6304,8 @@ trials: 5
 min_context_length: 1048576
 max_ttft: 675
 
-# The number of simultaneous requests every benchmark uses
-concurrency: 1
+# A list of simultaneous request counts every benchmark uses.
+concurrency: [4, 8, 16]
 
 # The request shape every benchmark uses (defaults to 1024 and 1024)
 input_tokens: 10000
@@ -6287,7 +6326,7 @@ To create the preset, pass the configuration to the `dstack apply` command:
 $ dstack apply -f preset.dstack.yml --fleet b200-fleet
 Create the preset dsv4-flash? [y/n]: y
 [2026-08-04 11:38:34] Starting preset creation for deepseek-ai/DeepSeek-V4-Flash. Allowed fleets: b200-fleet.
-[2026-08-04 12:31:19] Trial 3 switched from vLLM to SGLang: 319 tok/s per user, 2.2x the baseline.
+[2026-08-04 12:31:19] Trial 3 switched from vLLM to SGLang: 319/495/570 tok/s per user at concurrency 4/8/16, 2.1x/1.9x/1.7x the baseline.
 [2026-08-04 13:04:52] Final service dsv4-flash-c83375b4-4 verified with context length 1048576.
 [2026-08-04 13:12:07] Benchmark via sglang.bench_serving: 32/32 requests succeeded.
 ```
@@ -6487,9 +6526,9 @@ A pulled preset works like any other, and is named `<project>/<name>`:
 
 ```shell
 $ dstack preset list -a
- NAME                    ID        BASE                           CONSTRAINTS      BENCHMARK                       STATUS          SUBMITTED
- main/dsv4-flash-b200    8f065dde  deepseek-ai/DeepSeek-V4-Flash  io=10K/1.5K c=1  tps/user=309 ttft=213ms ctx=1M  pulled          2 min ago
- qwen35-pro6000          092c792b  Qwen/Qwen3.5-397B-A17B         io=8K/1K c=64    tps/user=19.6 ttft=3.43s ctx=32K  verified (7)  3 days ago
+ NAME                    ID        BASE                           CONSTRAINTS          BENCHMARK                                   STATUS        SUBMITTED
+ main/dsv4-flash-b200    8f065dde  deepseek-ai/DeepSeek-V4-Flash  io=10K/1.5K c=4..16  tps/user=319..570 ttft=213ms..465ms ctx=1M  pulled        2 min ago
+ qwen35-pro6000          092c792b  Qwen/Qwen3.5-397B-A17B         io=8K/1K c=64        tps/user=19.6 ttft=3.43s ctx=32K            verified (7)  3 days ago
 ```
 
 </div>
@@ -6568,8 +6607,8 @@ Use `dstack preset` to list presets:
 
 ```shell
 $ dstack preset list
- NAME              ID        BASE                           CONSTRAINTS      BENCHMARK                                STATUS          SUBMITTED
- dsv4-flash-b200   c83375b4  deepseek-ai/DeepSeek-V4-Flash  io=10K/1.5K c=1  tps/user=309 ttft=213ms ctx=1M  ▂▁██▇  trialing (5/5)  2 min ago
+ NAME              ID        BASE                           CONSTRAINTS          BENCHMARK                                          STATUS          SUBMITTED
+ dsv4-flash-b200   c83375b4  deepseek-ai/DeepSeek-V4-Flash  io=10K/1.5K c=4..16  tps/user=319..570 ttft=213ms..465ms ctx=1M  ▂▁██▇  trialing (5/5)  2 min ago
 ```
 
 </div>
@@ -6580,20 +6619,36 @@ By default, `dstack preset` shows creations that are still running, or the most 
 
 ```shell
 $ dstack preset list -a
- NAME               ID        BASE                            CONSTRAINTS      BENCHMARK                                     STATUS          SUBMITTED
- dsv4-flash-b200    c83375b4  deepseek-ai/DeepSeek-V4-Flash   io=10K/1.5K c=1  tps/user=309 ttft=213ms ctx=1M   ▂▁██▇     trialing (5/5)  2 min ago
- qwen35-pro6000     092c792b  Qwen/Qwen3.5-397B-A17B          io=8K/1K c=64    tps/user=19.6 ttft=3.43s ctx=32K ▁▂▅▇█··   verified (7)    3 days ago
- qwen36-pro4500     9ab0fa65  Qwen/Qwen3.6-27B                io=1K/1K c=8     tps/user=57.1 ttft=499ms ctx=128K ▁▄██▆·█  verified (7)    4 days ago
- qwen3-32b-5090     f91d6b60  Qwen/Qwen3-32B                  io=1K/512 c=8    tps/user=85.8 ttft=368ms ctx=32K ▁▁▅▅▄▅▇▄▇█ verified (10)  2 weeks ago
+ NAME               ID        BASE                            CONSTRAINTS          BENCHMARK                                               STATUS          SUBMITTED
+ dsv4-flash-b200    c83375b4  deepseek-ai/DeepSeek-V4-Flash   io=10K/1.5K c=4..16  tps/user=319..570 ttft=213ms..465ms ctx=1M  ▂▁██▇       trialing (5/5)  2 min ago
+ qwen35-pro6000     092c792b  Qwen/Qwen3.5-397B-A17B          io=8K/1K c=16..64    tps/user=19.6..41.2 ttft=1.21s..3.43s ctx=32K  ▁▂▅▇█··  verified (7)    3 days ago
+ qwen36-pro4500     9ab0fa65  Qwen/Qwen3.6-27B                io=1K/1K c=2..8      tps/user=57.1..94.3 ttft=312ms..499ms ctx=128K ▁▄██▆·█  verified (7)    4 days ago
+ qwen3-32b-5090     f91d6b60  Qwen/Qwen3-32B                  io=1K/512 c=8        tps/user=85.8 ttft=368ms ctx=32K            ▁▁▅▅▄▅▇▄▇█  verified (10)   2 weeks ago
 ```
 
 </div>
 
 The `CONSTRAINTS` column is what the creation was asked for, and `BENCHMARK` is the best trial so far. `tps/user` is the steady decode rate, measured as one second divided by the mean time per output token, so it excludes the time to the first token.
 
-The glyphs after the benchmark are one per trial: height is throughput, a yellow bar is a trial whose benchmark broke a constraint, and a red `·` is one that produced no benchmark at all. The shape shows whether a run converged or wandered.
+When `concurrency` is a list, `CONSTRAINTS` shows it as `c=min..max`, and the `BENCHMARK` metrics become ranges over the concurrencies that met the constraints, e.g. `tps/user=min..max` and `ttft=min..max`.
 
-Pass `-w` to watch in realtime, `-v` for more detail, or `--json` for complete preset objects. Filter with `--base` or `--repo`.
+
+!!! info "Sparkline legend"
+
+    Each bar in the sparklines represents one trial. The bar height is the trial's highest tok/s across concurrency values that met the constraints.
+    
+    | Bar color | Semantics |
+    | --- | --- |
+    | Red | A trial that broke constraints at every concurrency. |
+    | Green | The best trial that met the constraints. |
+    | Gray | A trial that met the constraints but had lower tok/s than the best trial. |
+    | Yellow | The best trial, if it broke constraints at every concurrency. |
+    
+    A red `·` represets a trial that produced no benchmark.
+
+For detailed benchmark data at each concurrency, pass `--json` to `dstack preset get`.
+
+To watch in realtime, use `-w` with `dstack preset`. Filter with `--base` or `--repo`. Also, use `-v` for verbose output.
 
 ### Delete presets
 
@@ -6622,7 +6677,6 @@ At the same time, it's recommended to create presets using your own agent — ei
 ## Limitations
 
 * Currently, the agent doesn't upload compiled binaries anywhere; patches compile at runtime
-* Doesn't support ranges for `concurrency`
 
 > Report bugs and request features on [GitHub](https://github.com/dstackai/dstack/issues), and ask questions on [Discord](https://discord.gg/u8SmfwPpMd).
 
@@ -7272,6 +7326,40 @@ $ dstack gateway list
 
 Replicated gateways do not support automatic certificate issuance via Let's Encrypt (`certificate: { type: lets-encrypt }`). For TLS termination, use an external load balancer or one of the other [certificate types](#certificate).
 
+### OpenTelemetry
+
+The gateway can export its traces, logs, and metrics via OTLP over HTTP.
+
+<div editor-title="gateway.dstack.yml">
+
+```yaml
+type: gateway
+name: example-gateway
+
+backend: aws
+region: eu-west-1
+
+domain: example.com
+
+otel:
+  endpoint: https://otlp.example.com:4318
+  headers:
+    Authorization: Bearer ${{ secrets.otlp_token }}
+  traces: true
+  logs: true
+  metrics: true
+```
+
+</div>
+
+!!! warning "Use secrets for credentials"
+    The `otel` configuration is visible to everyone who can view the gateway, including members of
+    projects the gateway is [exported](exports.md) to. Store credentials, such as authorization
+    headers, in [secrets](secrets.md) and reference them as `${{ secrets.<name> }}`. Only the
+    references are visible, not the secret values.
+
+Telemetry is reported with `service.name` set to `dstack-gateway` and resource attributes identifying the gateway and its replica.
+
 !!! info "Reference"
     For all gateway configuration options, refer to the [reference](../reference/dstack.yml/gateway.md).
 
@@ -7279,6 +7367,17 @@ Replicated gateways do not support automatic certificate issuance via Let's Encr
 
 Gateways can be exported to other projects, allowing those projects to use the exported gateways
 for running services. See [Exports](exports.md) for more details.
+
+## Meter tokens
+
+Gateways meter the input, cached input, and output tokens of requests to the project's
+[model endpoint](services.md#model), per user and model. Requests to
+[imported models](exports.md#imported-models) are metered under the importer project.
+Project admins can view the tokens on the `Metering` tab of the model's page.
+
+To meter cached input tokens, make sure the model reports them, e.g. by passing `--enable-cache-report` to SGLang or `--enable-prompt-tokens-details` to vLLM.
+
+> Token metering is only supported in [dstack Sky](https://dstack.ai/products/sky/) and [dstack Factory](https://dstack.ai/products/factory/).
 
 ## Manage gateways
 
@@ -7396,7 +7495,7 @@ OK
 
 ## Use secrets
 
-You can use the `${{ secrets.<secret_name> }}` syntax to reference secrets in run configurations. Currently, secrets interpolation is supported in `env` and `registry_auth` properties.
+You can use the `${{ secrets.<secret_name> }}` syntax to reference secrets in run configurations. Currently, secrets interpolation is supported in `env` and `registry_auth` properties. Gateway configurations also support secrets in [`otel`](gateways.md#opentelemetry) `endpoint` and `headers`.
 
 ### `env`
 
@@ -7489,8 +7588,8 @@ A user can be added to a project and assigned or unassigned as a project role on
 
 ## Project exports
 
-Projects can export resources such as fleets to other projects, allowing them to be used across team
-boundaries. See [Exports](exports.md) for more details.
+Projects can export resources such as fleets, gateways, and models to other projects, allowing them
+to be used across team boundaries. See [Exports](exports.md) for more details.
 
 ## Authorization
 
@@ -7815,14 +7914,17 @@ An export is created in the exporter project and specifies the resources to expo
 importer projects that will gain access to them.
 
 Once an export is created, the importer projects can see the exported resources in their resource lists and use them
-for running tasks, dev environments, and services. Imported resources appear with a project prefix
+for running tasks, dev environments, and services. Imported fleets and gateways appear with a project prefix
 (e.g., `team-a/my-fleet`) to distinguish them from the project's own resources.
 
-Currently, [fleets](fleets.md) and [gateways](gateways.md) can be exported.
+Currently, [fleets](fleets.md), [gateways](gateways.md), and [models](services.md#model) can be exported.
 
 ??? info "Limitations"
-    - Importer projects can only use the existing instances of imported [backend fleets](fleets.md#backend-fleets). New instances are not provisioned for importers' runs.
+    - [Container-based](backends.md#container-based) backends of the exporter project cannot be used for fleet importers' runs.
     - Runs that mount [network volumes](volumes.md#network-volumes) cannot use imported backend fleets.
+    - Models cannot be added to [global exports](#global-exports).
+    - Importer projects can access an exported model only if its service uses the `openai` model format (the default) and a [gateway](gateways.md) whose `domain` doesn't include `${{ run.project_name }}`.
+    - If the importer project runs a model with the same name on the same gateway, the project's own model is used.
 
 ??? info "Required role"
     The user creating or updating an export must have the project admin role on both the exporter project and
@@ -7833,27 +7935,28 @@ Currently, [fleets](fleets.md) and [gateways](gateways.md) can be exported.
 ### Create exports
 
 Use the `dstack export create` command to create a new export. Specify the fleets to export
-with `--fleet`, the gateways to export with `--gateway`, and the importer projects with `--importer`:
+with `--fleet`, the gateways to export with `--gateway`, the [models](#export-models) to export with `--model`,
+and the importer projects with `--importer`:
 
 <div class="termy">
 
 ```shell
 $ dstack export create my-export --fleet my-fleet --gateway my-gateway --importer team-b
- NAME        FLEETS    GATEWAYS    IMPORTERS
- my-export   my-fleet  my-gateway  team-b
+ NAME       FLEETS    GATEWAYS    MODELS  IMPORTERS
+ my-export  my-fleet  my-gateway  -       team-b
 
 ```
 
 </div>
 
-`--fleet`, `--gateway`, and `--importer` can be specified multiple times:
+`--fleet`, `--gateway`, `--model`, and `--importer` can be specified multiple times:
 
 <div class="termy">
 
 ```shell
 $ dstack export create shared-gpus --fleet gpu-fleet-1 --fleet gpu-fleet-2 --importer team-b --importer team-c
- NAME         FLEETS                    GATEWAYS  IMPORTERS
- shared-gpus  gpu-fleet-1, gpu-fleet-2  -         team-b, team-c
+ NAME         FLEETS                    GATEWAYS  MODELS  IMPORTERS
+ shared-gpus  gpu-fleet-1, gpu-fleet-2  -         -       team-b, team-c
 
 ```
 
@@ -7867,9 +7970,9 @@ Use `dstack export list` (or simply `dstack export`) to list all exports in the 
 
 ```shell
 $ dstack export list
- NAME         FLEETS                    GATEWAYS    IMPORTERS
- my-export    my-fleet                  my-gateway  team-b
- shared-gpus  gpu-fleet-1, gpu-fleet-2  -           team-b, team-c
+ NAME         FLEETS                    GATEWAYS    MODELS  IMPORTERS
+ my-export    my-fleet                  my-gateway  -       team-b
+ shared-gpus  gpu-fleet-1, gpu-fleet-2  -           -       team-b, team-c
 
 ```
 
@@ -7877,27 +7980,27 @@ $ dstack export list
 
 ### Update exports
 
-Use the `dstack export update` command to add or remove fleets, gateways, and importers from an existing export:
+Use the `dstack export update` command to add or remove fleets, gateways, models, and importers from an existing export:
 
 <div class="termy">
 
 ```shell
 $ dstack export update my-export --add-fleet another-fleet --add-importer team-c
- NAME        FLEETS                   GATEWAYS    IMPORTERS
- my-export   my-fleet, another-fleet  my-gateway  team-b, team-c
+ NAME       FLEETS                   GATEWAYS    MODELS  IMPORTERS
+ my-export  my-fleet, another-fleet  my-gateway  -       team-b, team-c
 
 ```
 
 </div>
 
-To remove a fleet, gateway, or importer:
+To remove a fleet, gateway, model, or importer:
 
 <div class="termy">
 
 ```shell
 $ dstack export update my-export --remove-importer team-b
- NAME        FLEETS                   GATEWAYS    IMPORTERS
- my-export   my-fleet, another-fleet  my-gateway  team-c
+ NAME       FLEETS                   GATEWAYS    MODELS  IMPORTERS
+ my-export  my-fleet, another-fleet  my-gateway  -       team-c
 
 ```
 
@@ -7927,14 +8030,31 @@ Users with the global admin role can mark any export as a global export. Global 
 
 ```shell
 $ dstack export create global-export --gateway shared-gateway --global
- NAME           FLEETS  GATEWAYS        IMPORTERS
- global-export  -       shared-gateway  *
+ NAME           FLEETS  GATEWAYS        MODELS  IMPORTERS
+ global-export  -       shared-gateway  -       *
 
 ```
 
 </div>
 
 Only promoting an export to global requires the global admin role. Regular project admins can add or remove resources, remove global status, or delete the export.
+
+### Export models
+
+To export a [model](services.md#model), pass the name set in the service's `model` property with `--model`:
+
+<div class="termy">
+
+```shell
+$ dstack export create my-models --model Qwen/Qwen3.8-27B-FP8 --importer team-b
+ NAME       FLEETS  GATEWAYS  MODELS                IMPORTERS
+ my-models  -       -         Qwen/Qwen3.8-27B-FP8  team-b
+
+```
+
+</div>
+
+Models are exported by name, so an export stays in place when the model's service is stopped, replaced, or not started yet.
 
 ## Access imported resources
 
@@ -7944,8 +8064,9 @@ From the importer project's perspective, use `dstack import list` (or simply `ds
 
 ```shell
 $ dstack import list
- NAME              FLEETS                   GATEWAYS
- team-a/my-export  my-fleet, another-fleet  my-gateway
+ NAME              FLEETS                   GATEWAYS    MODELS
+ team-a/my-export  my-fleet, another-fleet  my-gateway  -
+ team-a/my-models  -                        -           Qwen/Qwen3.8-27B-FP8
 
 ```
 
@@ -7988,15 +8109,36 @@ fleets:
 
 </div>
 
+### Imported models
+
+Imported models are available at the importer project's [model endpoint](services.md#model). Use `dstack import list -v` to see their URLs:
+
+<div class="termy">
+
+```shell
+$ dstack import list -v
+ NAME              FLEETS                   GATEWAYS    MODEL                 URL
+ team-a/my-export  my-fleet, another-fleet  my-gateway  -
+ team-a/my-models  -                        -           Qwen/Qwen3.8-27B-FP8  https://gateway.example.com/team-b
+
+```
+
+</div>
+
+A model has a URL only while its service is running.
+
 !!! info "Tenant isolation"
     Exported fleets share the same access model as regular fleets. See [Tenant isolation](../guides/tenant-isolation.md) for details.
 
+    Requests to imported models, including user tokens, go through the exporter project's gateway.
+
 !!! info "What's next?"
     1. Check the [`dstack export` CLI reference](../reference/cli/dstack/export.md)
-    1. Check the [`dstack import` CLI reference](../reference/cli/dstack/import.md)
-    1. Learn how to manage [fleets](fleets.md)
-    1. Learn how to manage [gateways](gateways.md)
-    1. Read about [projects](projects.md) and project roles
+    2. Check the [`dstack import` CLI reference](../reference/cli/dstack/import.md)
+    3. Learn how to manage [fleets](fleets.md)
+    4. Learn how to manage [gateways](gateways.md)
+    5. Learn how to run [services](services.md)
+    6. Read about [projects](projects.md) and project roles
 
 
 # docs/guides/cli-api.md
@@ -8944,6 +9086,10 @@ $ DSTACK_OTEL_TRACES_ENABLED=1 \
     If it's much larger than Prometheus' configured `timeInterval` (defaults to 15s),
     `rate()` queries may be empty. Set e.g. `OTEL_METRIC_EXPORT_INTERVAL=30000`,
     and make sure the datasource's `timeInterval` reflects the cadence you choose.
+
+#### Gateways
+
+Gateways can export their own telemetry. It is configured per gateway, see [gateway OpenTelemetry](../concepts/gateways.md#opentelemetry).
 
 ## Encryption
 
@@ -14911,7 +15057,6 @@ To run SGLang with [PD disaggregation](https://docs.sglang.io/advanced_features/
 
     groups:
       - replicas: 1
-        # For now replica group with router must have replicas: 1
         commands:
           - pip install smg
           - |
@@ -14978,7 +15123,6 @@ To run SGLang with [PD disaggregation](https://docs.sglang.io/advanced_features/
 
         groups:
           - replicas: 1
-            # For now replica group with router must have replicas: 1
             python: "3.12"
             commands:
               - pip install smg

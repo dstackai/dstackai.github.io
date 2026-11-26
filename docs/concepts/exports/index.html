@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/dstack-fav-32.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1447,6 +1447,19 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#export-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          Export models
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1462,6 +1475,25 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Access imported resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imported-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          Imported models
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -4943,6 +4975,19 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#export-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          Export models
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4958,6 +5003,25 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Access imported resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imported-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          Imported models
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5075,14 +5139,17 @@ the specified importer projects can see and use it as if it were their own.</p>
 <p>An export is created in the exporter project and specifies the resources to export and the
 importer projects that will gain access to them.</p>
 <p>Once an export is created, the importer projects can see the exported resources in their resource lists and use them
-for running tasks, dev environments, and services. Imported resources appear with a project prefix
+for running tasks, dev environments, and services. Imported fleets and gateways appear with a project prefix
 (e.g., <code>team-a/my-fleet</code>) to distinguish them from the project's own resources.</p>
-<p>Currently, <a href="../fleets/">fleets</a> and <a href="../gateways/">gateways</a> can be exported.</p>
+<p>Currently, <a href="../fleets/">fleets</a>, <a href="../gateways/">gateways</a>, and <a href="../services/#model">models</a> can be exported.</p>
 <details class="info">
 <summary>Limitations</summary>
 <ul>
-<li>Importer projects can only use the existing instances of imported <a href="../fleets/#backend-fleets">backend fleets</a>. New instances are not provisioned for importers' runs.</li>
+<li><a href="../backends/#container-based">Container-based</a> backends of the exporter project cannot be used for fleet importers' runs.</li>
 <li>Runs that mount <a href="../volumes/#network-volumes">network volumes</a> cannot use imported backend fleets.</li>
+<li>Models cannot be added to <a href="#global-exports">global exports</a>.</li>
+<li>Importer projects can access an exported model only if its service uses the <code>openai</code> model format (the default) and a <a href="../gateways/">gateway</a> whose <code>domain</code> doesn't include <code>${{ run.project_name }}</code>.</li>
+<li>If the importer project runs a model with the same name on the same gateway, the project's own model is used.</li>
 </ul>
 </details>
 <details class="info">
@@ -5093,22 +5160,23 @@ any importer project they add. Alternatively, a global admin can add any project
 <h2 id="manage-exports">Manage exports<a class="headerlink" href="#manage-exports" title="Permanent link">&para;</a></h2>
 <h3 id="create-exports">Create exports<a class="headerlink" href="#create-exports" title="Permanent link">&para;</a></h3>
 <p>Use the <code>dstack export create</code> command to create a new export. Specify the fleets to export
-with <code>--fleet</code>, the gateways to export with <code>--gateway</code>, and the importer projects with <code>--importer</code>:</p>
+with <code>--fleet</code>, the gateways to export with <code>--gateway</code>, the <a href="#export-models">models</a> to export with <code>--model</code>,
+and the importer projects with <code>--importer</code>:</p>
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span><span class="nb">export</span><span class="w"> </span>create<span class="w"> </span>my-export<span class="w"> </span>--fleet<span class="w"> </span>my-fleet<span class="w"> </span>--gateway<span class="w"> </span>my-gateway<span class="w"> </span>--importer<span class="w"> </span>team-b
-<span class="w"> </span>NAME<span class="w">        </span>FLEETS<span class="w">    </span>GATEWAYS<span class="w">    </span>IMPORTERS
-<span class="w"> </span>my-export<span class="w">   </span>my-fleet<span class="w">  </span>my-gateway<span class="w">  </span>team-b
+<span class="w"> </span>NAME<span class="w">       </span>FLEETS<span class="w">    </span>GATEWAYS<span class="w">    </span>MODELS<span class="w">  </span>IMPORTERS
+<span class="w"> </span>my-export<span class="w">  </span>my-fleet<span class="w">  </span>my-gateway<span class="w">  </span>-<span class="w">       </span>team-b
 </code></pre></div>
 
 </div>
 
-<p><code>--fleet</code>, <code>--gateway</code>, and <code>--importer</code> can be specified multiple times:</p>
+<p><code>--fleet</code>, <code>--gateway</code>, <code>--model</code>, and <code>--importer</code> can be specified multiple times:</p>
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span><span class="nb">export</span><span class="w"> </span>create<span class="w"> </span>shared-gpus<span class="w"> </span>--fleet<span class="w"> </span>gpu-fleet-1<span class="w"> </span>--fleet<span class="w"> </span>gpu-fleet-2<span class="w"> </span>--importer<span class="w"> </span>team-b<span class="w"> </span>--importer<span class="w"> </span>team-c
-<span class="w"> </span>NAME<span class="w">         </span>FLEETS<span class="w">                    </span>GATEWAYS<span class="w">  </span>IMPORTERS
-<span class="w"> </span>shared-gpus<span class="w">  </span>gpu-fleet-1,<span class="w"> </span>gpu-fleet-2<span class="w">  </span>-<span class="w">         </span>team-b,<span class="w"> </span>team-c
+<span class="w"> </span>NAME<span class="w">         </span>FLEETS<span class="w">                    </span>GATEWAYS<span class="w">  </span>MODELS<span class="w">  </span>IMPORTERS
+<span class="w"> </span>shared-gpus<span class="w">  </span>gpu-fleet-1,<span class="w"> </span>gpu-fleet-2<span class="w">  </span>-<span class="w">         </span>-<span class="w">       </span>team-b,<span class="w"> </span>team-c
 </code></pre></div>
 
 </div>
@@ -5118,30 +5186,30 @@ with <code>--fleet</code>, the gateways to export with <code>--gateway</code>, a
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span><span class="nb">export</span><span class="w"> </span>list
-<span class="w"> </span>NAME<span class="w">         </span>FLEETS<span class="w">                    </span>GATEWAYS<span class="w">    </span>IMPORTERS
-<span class="w"> </span>my-export<span class="w">    </span>my-fleet<span class="w">                  </span>my-gateway<span class="w">  </span>team-b
-<span class="w"> </span>shared-gpus<span class="w">  </span>gpu-fleet-1,<span class="w"> </span>gpu-fleet-2<span class="w">  </span>-<span class="w">           </span>team-b,<span class="w"> </span>team-c
+<span class="w"> </span>NAME<span class="w">         </span>FLEETS<span class="w">                    </span>GATEWAYS<span class="w">    </span>MODELS<span class="w">  </span>IMPORTERS
+<span class="w"> </span>my-export<span class="w">    </span>my-fleet<span class="w">                  </span>my-gateway<span class="w">  </span>-<span class="w">       </span>team-b
+<span class="w"> </span>shared-gpus<span class="w">  </span>gpu-fleet-1,<span class="w"> </span>gpu-fleet-2<span class="w">  </span>-<span class="w">           </span>-<span class="w">       </span>team-b,<span class="w"> </span>team-c
 </code></pre></div>
 
 </div>
 
 <h3 id="update-exports">Update exports<a class="headerlink" href="#update-exports" title="Permanent link">&para;</a></h3>
-<p>Use the <code>dstack export update</code> command to add or remove fleets, gateways, and importers from an existing export:</p>
+<p>Use the <code>dstack export update</code> command to add or remove fleets, gateways, models, and importers from an existing export:</p>
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span><span class="nb">export</span><span class="w"> </span>update<span class="w"> </span>my-export<span class="w"> </span>--add-fleet<span class="w"> </span>another-fleet<span class="w"> </span>--add-importer<span class="w"> </span>team-c
-<span class="w"> </span>NAME<span class="w">        </span>FLEETS<span class="w">                   </span>GATEWAYS<span class="w">    </span>IMPORTERS
-<span class="w"> </span>my-export<span class="w">   </span>my-fleet,<span class="w"> </span>another-fleet<span class="w">  </span>my-gateway<span class="w">  </span>team-b,<span class="w"> </span>team-c
+<span class="w"> </span>NAME<span class="w">       </span>FLEETS<span class="w">                   </span>GATEWAYS<span class="w">    </span>MODELS<span class="w">  </span>IMPORTERS
+<span class="w"> </span>my-export<span class="w">  </span>my-fleet,<span class="w"> </span>another-fleet<span class="w">  </span>my-gateway<span class="w">  </span>-<span class="w">       </span>team-b,<span class="w"> </span>team-c
 </code></pre></div>
 
 </div>
 
-<p>To remove a fleet, gateway, or importer:</p>
+<p>To remove a fleet, gateway, model, or importer:</p>
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span><span class="nb">export</span><span class="w"> </span>update<span class="w"> </span>my-export<span class="w"> </span>--remove-importer<span class="w"> </span>team-b
-<span class="w"> </span>NAME<span class="w">        </span>FLEETS<span class="w">                   </span>GATEWAYS<span class="w">    </span>IMPORTERS
-<span class="w"> </span>my-export<span class="w">   </span>my-fleet,<span class="w"> </span>another-fleet<span class="w">  </span>my-gateway<span class="w">  </span>team-c
+<span class="w"> </span>NAME<span class="w">       </span>FLEETS<span class="w">                   </span>GATEWAYS<span class="w">    </span>MODELS<span class="w">  </span>IMPORTERS
+<span class="w"> </span>my-export<span class="w">  </span>my-fleet,<span class="w"> </span>another-fleet<span class="w">  </span>my-gateway<span class="w">  </span>-<span class="w">       </span>team-c
 </code></pre></div>
 
 </div>
@@ -5163,20 +5231,33 @@ Export<span class="w"> </span>my-export<span class="w"> </span>deleted
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span><span class="nb">export</span><span class="w"> </span>create<span class="w"> </span>global-export<span class="w"> </span>--gateway<span class="w"> </span>shared-gateway<span class="w"> </span>--global
-<span class="w"> </span>NAME<span class="w">           </span>FLEETS<span class="w">  </span>GATEWAYS<span class="w">        </span>IMPORTERS
-<span class="w"> </span>global-export<span class="w">  </span>-<span class="w">       </span>shared-gateway<span class="w">  </span>*
+<span class="w"> </span>NAME<span class="w">           </span>FLEETS<span class="w">  </span>GATEWAYS<span class="w">        </span>MODELS<span class="w">  </span>IMPORTERS
+<span class="w"> </span>global-export<span class="w">  </span>-<span class="w">       </span>shared-gateway<span class="w">  </span>-<span class="w">       </span>*
 </code></pre></div>
 
 </div>
 
 <p>Only promoting an export to global requires the global admin role. Regular project admins can add or remove resources, remove global status, or delete the export.</p>
+<h3 id="export-models">Export models<a class="headerlink" href="#export-models" title="Permanent link">&para;</a></h3>
+<p>To export a <a href="../services/#model">model</a>, pass the name set in the service's <code>model</code> property with <code>--model</code>:</p>
+<div class="termy">
+
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span><span class="nb">export</span><span class="w"> </span>create<span class="w"> </span>my-models<span class="w"> </span>--model<span class="w"> </span>Qwen/Qwen3.8-27B-FP8<span class="w"> </span>--importer<span class="w"> </span>team-b
+<span class="w"> </span>NAME<span class="w">       </span>FLEETS<span class="w">  </span>GATEWAYS<span class="w">  </span>MODELS<span class="w">                </span>IMPORTERS
+<span class="w"> </span>my-models<span class="w">  </span>-<span class="w">       </span>-<span class="w">         </span>Qwen/Qwen3.8-27B-FP8<span class="w">  </span>team-b
+</code></pre></div>
+
+</div>
+
+<p>Models are exported by name, so an export stays in place when the model's service is stopped, replaced, or not started yet.</p>
 <h2 id="access-imported-resources">Access imported resources<a class="headerlink" href="#access-imported-resources" title="Permanent link">&para;</a></h2>
 <p>From the importer project's perspective, use <code>dstack import list</code> (or simply <code>dstack import</code>) to list all imports in the project — i.e., all exports from other projects that this project has been granted access to:</p>
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>import<span class="w"> </span>list
-<span class="w"> </span>NAME<span class="w">              </span>FLEETS<span class="w">                   </span>GATEWAYS
-<span class="w"> </span>team-a/my-export<span class="w">  </span>my-fleet,<span class="w"> </span>another-fleet<span class="w">  </span>my-gateway
+<span class="w"> </span>NAME<span class="w">              </span>FLEETS<span class="w">                   </span>GATEWAYS<span class="w">    </span>MODELS
+<span class="w"> </span>team-a/my-export<span class="w">  </span>my-fleet,<span class="w"> </span>another-fleet<span class="w">  </span>my-gateway<span class="w">  </span>-
+<span class="w"> </span>team-a/my-models<span class="w">  </span>-<span class="w">                        </span>-<span class="w">           </span>Qwen/Qwen3.8-27B-FP8
 </code></pre></div>
 
 </div>
@@ -5213,9 +5294,23 @@ $<span class="w"> </span>dstack<span class="w"> </span>gateway<span class="w"> <
 
 </div>
 
+<h3 id="imported-models">Imported models<a class="headerlink" href="#imported-models" title="Permanent link">&para;</a></h3>
+<p>Imported models are available at the importer project's <a href="../services/#model">model endpoint</a>. Use <code>dstack import list -v</code> to see their URLs:</p>
+<div class="termy">
+
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>import<span class="w"> </span>list<span class="w"> </span>-v
+<span class="w"> </span>NAME<span class="w">              </span>FLEETS<span class="w">                   </span>GATEWAYS<span class="w">    </span>MODEL<span class="w">                 </span>URL
+<span class="w"> </span>team-a/my-export<span class="w">  </span>my-fleet,<span class="w"> </span>another-fleet<span class="w">  </span>my-gateway<span class="w">  </span>-
+<span class="w"> </span>team-a/my-models<span class="w">  </span>-<span class="w">                        </span>-<span class="w">           </span>Qwen/Qwen3.8-27B-FP8<span class="w">  </span>https://gateway.example.com/team-b
+</code></pre></div>
+
+</div>
+
+<p>A model has a URL only while its service is running.</p>
 <div class="admonition info">
 <p class="admonition-title">Tenant isolation</p>
 <p>Exported fleets share the same access model as regular fleets. See <a href="../../guides/tenant-isolation/">Tenant isolation</a> for details.</p>
+<p>Requests to imported models, including user tokens, go through the exporter project's gateway.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">What's next?</p>
@@ -5224,6 +5319,7 @@ $<span class="w"> </span>dstack<span class="w"> </span>gateway<span class="w"> <
 <li>Check the <a href="../../reference/cli/dstack/import/"><code>dstack import</code> CLI reference</a></li>
 <li>Learn how to manage <a href="../fleets/">fleets</a></li>
 <li>Learn how to manage <a href="../gateways/">gateways</a></li>
+<li>Learn how to run <a href="../services/">services</a></li>
 <li>Read about <a href="../projects/">projects</a> and project roles</li>
 </ol>
 </div>

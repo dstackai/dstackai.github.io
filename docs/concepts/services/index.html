@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/dstack-fav-32.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -5852,6 +5852,37 @@ which worker serves each request based on routing policy.</p>
 </div>
 </div>
 </div>
+<details class="info">
+<summary>No CPU-node fleets</summary>
+<p>When your fleet does not have a dedicated CPU-only node to host a standalone router, you can co-locate the router with
+a worker in a GPU replica group. If you are using the SMG router and the router and a worker are in the same replica
+group, that worker must be registered with the router manually using <code>--worker-urls</code>. To register the worker manually,
+pass its URL when launching the router:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">groups</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">    </span><span class="nt">commands</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip install smg</span>
+<span class="w">      </span><span class="c1"># Worker</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">        </span><span class="no">python -m sglang.launch_server \</span>
+<span class="w">          </span><span class="no">--model-path $MODEL_ID \</span>
+<span class="w">          </span><span class="no">--host 0.0.0.0 \</span>
+<span class="w">          </span><span class="no">--port 30000 &amp;</span>
+<span class="w">      </span><span class="c1"># Router</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">        </span><span class="no">smg launch \</span>
+<span class="w">          </span><span class="no">--worker-urls http://localhost:30000 \</span>
+<span class="w">          </span><span class="no">--host 0.0.0.0 \</span>
+<span class="w">          </span><span class="no">--port 8000</span>
+<span class="w">    </span><span class="nt">router</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smg</span>
+
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">    </span><span class="c1"># ...</span>
+
+<span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8000</span>
+</code></pre></div>
+</details>
 <p><a href="../../reference/dstack.yml/service/#groups"><code>groups</code></a> and top-level <a href="../../reference/dstack.yml/service/#replicas"><code>replicas</code></a> are mutually exclusive. If <code>groups</code> is set, top-level <code>resources</code> is ignored. Set <code>resources</code> in each group.</p>
 <blockquote>
 <p>Properties such as <code>regions</code>, <code>port</code>, <code>env</code> and some other cannot be configured per replica group. This support is coming soon.</p>
@@ -5891,7 +5922,6 @@ the index of the replica within that group.</p>
 
 <span class="nt">groups</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
-<span class="w">    </span><span class="c1"># For now the router group must have replicas: 1</span>
 <span class="w">    </span><span class="nt">commands</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip install smg</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">|</span>
@@ -6138,6 +6168,7 @@ the index of the replica within that group.</p>
 <ul>
 <li>To use <a href="#scaling">auto-scaling</a> or <a href="#rate-limits">rate limits</a></li>
 <li>To enable HTTPS for the endpoint and map it to your domain</li>
+<li>To <a href="../exports/#export-models">export</a> models to other projects or <a href="../gateways/#meter-tokens">meter tokens</a></li>
 <li>If your service requires WebSockets</li>
 <li>If your service cannot work with a <a href="#path-prefix">path prefix</a></li>
 </ul>
@@ -6304,6 +6335,12 @@ To disable probes entirely when <code>model</code> is set, explicitly set <code>
 <h3 id="model">Model<a class="headerlink" href="#model" title="Permanent link">&para;</a></h3>
 <p>If the service runs a model with an OpenAI-compatible interface, you can set the <a href="#model"><code>model</code></a> property to make the model accessible through <code>dstack</code>'s chat UI on the <code>Models</code> page.
 In this case, <code>dstack</code> will use the service's <code>/v1/chat/completions</code> service.</p>
+<p>If you have a <a href="../gateways/">gateway</a> created, the model is also accessible at the project's OpenAI-compatible model endpoint, <code>https://gateway.&lt;gateway domain&gt;/&lt;project name&gt;</code>, with a <code>dstack</code> user token as the API key.</p>
+<details class="info">
+<summary>Limitations</summary>
+<p>The model endpoint supports only <code>/models</code> and <code>/chat/completions</code>, and requests of up to 1MB.
+For other routes or larger requests (e.g. with images), use the service endpoint.</p>
+</details>
 <p>When <code>model</code> is set, <code>dstack</code> automatically configures <a href="#probes"><code>probes</code></a> to verify model health.
 To customize or disable this, set <code>probes</code> explicitly.</p>
 <blockquote>
@@ -6332,8 +6369,7 @@ second). <code>target</code> is the RPS a single replica should handle, so with 
 scales the service to 4 replicas.</p>
 <p>Setting the minimum number of replicas to <code>0</code> allows the service to scale down to zero when there are no requests.</p>
 <p>Each <a href="#replica-groups">replica group</a> can set its own <code>replicas</code> range and <code>scaling</code> rules, so
-worker groups scale independently. For now, a group with <a href="#router"><code>router</code></a> must have
-<code>replicas: 1</code> and cannot be scaled.</p>
+the router and worker groups scale independently.</p>
 <blockquote>
 <p>The <code>scaling</code> property requires creating a <a href="../gateways/">gateway</a>.</p>
 </blockquote>
@@ -6359,6 +6395,7 @@ using the <a href="../../reference/dstack.yml/service/#rate_limits"><code>rate_l
 
 <p>The rps limit sets the max requests per second, tracked in milliseconds (e.g., <code>rps: 4</code> means 1 request every 250 ms). Use <code>burst</code> to allow short spikes while keeping the average within <code>rps</code>.</p>
 <p>Limits apply to the whole service (all replicas) and per client (by IP). Clients exceeding the limit get a 429 error.</p>
+<p>Requests to the project's <a href="#model">model endpoint</a> are not limited per client.</p>
 <details class="info">
 <summary>Partitioning key</summary>
 <p>Instead of partitioning requests by client IP address,

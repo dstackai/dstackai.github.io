@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/dstack-fav-32.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -2853,6 +2853,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#otel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        otel
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4844,6 +4855,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#otel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        otel
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4975,6 +4997,7 @@
 <h6 class="reference-item" id="_certificate"><a href="#certificate"><code>certificate</code></a> - (Optional) <code>object</code> The SSL certificate configuration. Set to <code>null</code> to disable. Defaults to <code>type: lets-encrypt</code>.<a class="headerlink" href="#_certificate" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="replicas"><code>replicas</code> - (Optional) <code>int</code> The number of gateway replicas. Defaults to <code>1</code>.<a class="headerlink" href="#replicas" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="tags"><code>tags</code> - (Optional) <code>dict</code> The custom tags to associate with the gateway. The tags are also propagated to the underlying backend resources. If there is a conflict with backend-level tags, does not override them.<a class="headerlink" href="#tags" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="_otel"><a href="#otel"><code>otel</code></a> - (Optional) <code>object</code> The OpenTelemetry export configuration of the gateway app. Can be updated in-place.<a class="headerlink" href="#_otel" title="Permanent link">&para;</a></h6>
 <h3 id="certificate"><code>certificate</code><a class="headerlink" href="#certificate" title="Permanent link">&para;</a></h3>
 <p>Set to <code>null</code> to disable certificates (e.g. for <a href="../../../concepts/gateways/#public-ip">private gateways</a>).</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="lets-encrypt" name="__tabbed_1" type="radio" /><input id="acm" name="__tabbed_1" type="radio" /><input id="gcp-certificate-manager" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="lets-encrypt">Let's encrypt</label><label for="acm">ACM</label><label for="gcp-certificate-manager">GCP Certificate Manager</label></div>
@@ -5000,6 +5023,14 @@
 </div>
 </div>
 </div>
+<h3 id="otel"><code>otel</code><a class="headerlink" href="#otel" title="Permanent link">&para;</a></h3>
+<h6 class="reference-item" id="endpoint"><code>endpoint</code> - (Required) <code>str</code> The OTLP over HTTP endpoint, e.g. <code>https://otlp.example.com:4318</code>. Signal paths such as <code>/v1/traces</code> are appended to it. Can reference secrets, e.g. <code>${{ secrets.otlp_endpoint }}</code>.<a class="headerlink" href="#endpoint" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="headers"><code>headers</code> - (Optional) <code>dict</code> Headers sent with OTLP requests, e.g. for authorization. Values can reference secrets, e.g. <code>Bearer ${{ secrets.otlp_token }}</code>.<a class="headerlink" href="#headers" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="traces"><code>traces</code> - (Optional) <code>bool</code> Whether to export traces. Defaults to <code>false</code>.<a class="headerlink" href="#traces" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="logs"><code>logs</code> - (Optional) <code>bool</code> Whether to export logs. Defaults to <code>false</code>.<a class="headerlink" href="#logs" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="metrics"><code>metrics</code> - (Optional) <code>bool</code> Whether to export metrics. Defaults to <code>false</code>.<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="traces_sample_rate"><code>traces_sample_rate</code> - (Optional) <code>float</code> The head sampling rate for traces. The default assumes sampling is done downstream, e.g. in an OTel Collector. Defaults to <code>1.0</code>.<a class="headerlink" href="#traces_sample_rate" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="traces_auth_sample_rate"><code>traces_auth_sample_rate</code> - (Optional) <code>float</code> The head sampling rate for traces of authorization subrequests, which Nginx makes for every request to services with authorization enabled. Defaults to <code>0.01</code>.<a class="headerlink" href="#traces_auth_sample_rate" title="Permanent link">&para;</a></h6>
 
 
 

@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/dstack-fav-32.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -5377,8 +5377,8 @@ The filename must end with <code>.dstack.yml</code> (e.g. <code>.dstack.yml</cod
 <span class="nt">min_context_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1048576</span>
 <span class="nt">max_ttft</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">675</span>
 
-<span class="c1"># The number of simultaneous requests every benchmark uses</span>
-<span class="nt">concurrency</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="c1"># A list of simultaneous request counts every benchmark uses.</span>
+<span class="nt">concurrency</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">4</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">16</span><span class="p p-Indicator">]</span>
 
 <span class="c1"># The request shape every benchmark uses (defaults to 1024 and 1024)</span>
 <span class="nt">input_tokens</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
@@ -5397,7 +5397,7 @@ The filename must end with <code>.dstack.yml</code> (e.g. <code>.dstack.yml</cod
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>preset.dstack.yml<span class="w"> </span>--fleet<span class="w"> </span>b200-fleet
 Create<span class="w"> </span>the<span class="w"> </span>preset<span class="w"> </span>dsv4-flash?<span class="w"> </span><span class="o">[</span>y/n<span class="o">]</span>:<span class="w"> </span>y
 <span class="o">[</span><span class="m">2026</span>-08-04<span class="w"> </span><span class="m">11</span>:38:34<span class="o">]</span><span class="w"> </span>Starting<span class="w"> </span>preset<span class="w"> </span>creation<span class="w"> </span><span class="k">for</span><span class="w"> </span>deepseek-ai/DeepSeek-V4-Flash.<span class="w"> </span>Allowed<span class="w"> </span>fleets:<span class="w"> </span>b200-fleet.
-<span class="o">[</span><span class="m">2026</span>-08-04<span class="w"> </span><span class="m">12</span>:31:19<span class="o">]</span><span class="w"> </span>Trial<span class="w"> </span><span class="m">3</span><span class="w"> </span>switched<span class="w"> </span>from<span class="w"> </span>vLLM<span class="w"> </span>to<span class="w"> </span>SGLang:<span class="w"> </span><span class="m">319</span><span class="w"> </span>tok/s<span class="w"> </span>per<span class="w"> </span>user,<span class="w"> </span><span class="m">2</span>.2x<span class="w"> </span>the<span class="w"> </span>baseline.
+<span class="o">[</span><span class="m">2026</span>-08-04<span class="w"> </span><span class="m">12</span>:31:19<span class="o">]</span><span class="w"> </span>Trial<span class="w"> </span><span class="m">3</span><span class="w"> </span>switched<span class="w"> </span>from<span class="w"> </span>vLLM<span class="w"> </span>to<span class="w"> </span>SGLang:<span class="w"> </span><span class="m">319</span>/495/570<span class="w"> </span>tok/s<span class="w"> </span>per<span class="w"> </span>user<span class="w"> </span>at<span class="w"> </span>concurrency<span class="w"> </span><span class="m">4</span>/8/16,<span class="w"> </span><span class="m">2</span>.1x/1.9x/1.7x<span class="w"> </span>the<span class="w"> </span>baseline.
 <span class="o">[</span><span class="m">2026</span>-08-04<span class="w"> </span><span class="m">13</span>:04:52<span class="o">]</span><span class="w"> </span>Final<span class="w"> </span>service<span class="w"> </span>dsv4-flash-c83375b4-4<span class="w"> </span>verified<span class="w"> </span>with<span class="w"> </span>context<span class="w"> </span>length<span class="w"> </span><span class="m">1048576</span>.
 <span class="o">[</span><span class="m">2026</span>-08-04<span class="w"> </span><span class="m">13</span>:12:07<span class="o">]</span><span class="w"> </span>Benchmark<span class="w"> </span>via<span class="w"> </span>sglang.bench_serving:<span class="w"> </span><span class="m">32</span>/32<span class="w"> </span>requests<span class="w"> </span>succeeded.
 </code></pre></div>
@@ -5558,9 +5558,9 @@ OK
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>preset<span class="w"> </span>list<span class="w"> </span>-a
-<span class="w"> </span>NAME<span class="w">                    </span>ID<span class="w">        </span>BASE<span class="w">                           </span>CONSTRAINTS<span class="w">      </span>BENCHMARK<span class="w">                       </span>STATUS<span class="w">          </span>SUBMITTED
-<span class="w"> </span>main/dsv4-flash-b200<span class="w">    </span>8f065dde<span class="w">  </span>deepseek-ai/DeepSeek-V4-Flash<span class="w">  </span><span class="nv">io</span><span class="o">=</span>10K/1.5K<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">1</span><span class="w">  </span>tps/user<span class="o">=</span><span class="m">309</span><span class="w"> </span><span class="nv">ttft</span><span class="o">=</span>213ms<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>1M<span class="w">  </span>pulled<span class="w">          </span><span class="m">2</span><span class="w"> </span>min<span class="w"> </span>ago
-<span class="w"> </span>qwen35-pro6000<span class="w">          </span>092c792b<span class="w">  </span>Qwen/Qwen3.5-397B-A17B<span class="w">         </span><span class="nv">io</span><span class="o">=</span>8K/1K<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">64</span><span class="w">    </span>tps/user<span class="o">=</span><span class="m">19</span>.6<span class="w"> </span><span class="nv">ttft</span><span class="o">=</span><span class="m">3</span>.43s<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>32K<span class="w">  </span>verified<span class="w"> </span><span class="o">(</span><span class="m">7</span><span class="o">)</span><span class="w">  </span><span class="m">3</span><span class="w"> </span>days<span class="w"> </span>ago
+<span class="w"> </span>NAME<span class="w">                    </span>ID<span class="w">        </span>BASE<span class="w">                           </span>CONSTRAINTS<span class="w">          </span>BENCHMARK<span class="w">                                   </span>STATUS<span class="w">        </span>SUBMITTED
+<span class="w"> </span>main/dsv4-flash-b200<span class="w">    </span>8f065dde<span class="w">  </span>deepseek-ai/DeepSeek-V4-Flash<span class="w">  </span><span class="nv">io</span><span class="o">=</span>10K/1.5K<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">4</span>..16<span class="w">  </span>tps/user<span class="o">=</span><span class="m">319</span>..570<span class="w"> </span><span class="nv">ttft</span><span class="o">=</span>213ms..465ms<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>1M<span class="w">  </span>pulled<span class="w">        </span><span class="m">2</span><span class="w"> </span>min<span class="w"> </span>ago
+<span class="w"> </span>qwen35-pro6000<span class="w">          </span>092c792b<span class="w">  </span>Qwen/Qwen3.5-397B-A17B<span class="w">         </span><span class="nv">io</span><span class="o">=</span>8K/1K<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">64</span><span class="w">        </span>tps/user<span class="o">=</span><span class="m">19</span>.6<span class="w"> </span><span class="nv">ttft</span><span class="o">=</span><span class="m">3</span>.43s<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>32K<span class="w">            </span>verified<span class="w"> </span><span class="o">(</span><span class="m">7</span><span class="o">)</span><span class="w">  </span><span class="m">3</span><span class="w"> </span>days<span class="w"> </span>ago
 </code></pre></div>
 
 </div>
@@ -5622,8 +5622,8 @@ Submit<span class="w"> </span>the<span class="w"> </span>run<span class="w"> </s
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>preset<span class="w"> </span>list
-<span class="w"> </span>NAME<span class="w">              </span>ID<span class="w">        </span>BASE<span class="w">                           </span>CONSTRAINTS<span class="w">      </span>BENCHMARK<span class="w">                                </span>STATUS<span class="w">          </span>SUBMITTED
-<span class="w"> </span>dsv4-flash-b200<span class="w">   </span>c83375b4<span class="w">  </span>deepseek-ai/DeepSeek-V4-Flash<span class="w">  </span><span class="nv">io</span><span class="o">=</span>10K/1.5K<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">1</span><span class="w">  </span>tps/user<span class="o">=</span><span class="m">309</span><span class="w"> </span><span class="nv">ttft</span><span class="o">=</span>213ms<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>1M<span class="w">  </span>▂▁██▇<span class="w">  </span>trialing<span class="w"> </span><span class="o">(</span><span class="m">5</span>/5<span class="o">)</span><span class="w">  </span><span class="m">2</span><span class="w"> </span>min<span class="w"> </span>ago
+<span class="w"> </span>NAME<span class="w">              </span>ID<span class="w">        </span>BASE<span class="w">                           </span>CONSTRAINTS<span class="w">          </span>BENCHMARK<span class="w">                                          </span>STATUS<span class="w">          </span>SUBMITTED
+<span class="w"> </span>dsv4-flash-b200<span class="w">   </span>c83375b4<span class="w">  </span>deepseek-ai/DeepSeek-V4-Flash<span class="w">  </span><span class="nv">io</span><span class="o">=</span>10K/1.5K<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">4</span>..16<span class="w">  </span>tps/user<span class="o">=</span><span class="m">319</span>..570<span class="w"> </span><span class="nv">ttft</span><span class="o">=</span>213ms..465ms<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>1M<span class="w">  </span>▂▁██▇<span class="w">  </span>trialing<span class="w"> </span><span class="o">(</span><span class="m">5</span>/5<span class="o">)</span><span class="w">  </span><span class="m">2</span><span class="w"> </span>min<span class="w"> </span>ago
 </code></pre></div>
 
 </div>
@@ -5632,18 +5632,50 @@ Submit<span class="w"> </span>the<span class="w"> </span>run<span class="w"> </s
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>preset<span class="w"> </span>list<span class="w"> </span>-a
-<span class="w"> </span>NAME<span class="w">               </span>ID<span class="w">        </span>BASE<span class="w">                            </span>CONSTRAINTS<span class="w">      </span>BENCHMARK<span class="w">                                     </span>STATUS<span class="w">          </span>SUBMITTED
-<span class="w"> </span>dsv4-flash-b200<span class="w">    </span>c83375b4<span class="w">  </span>deepseek-ai/DeepSeek-V4-Flash<span class="w">   </span><span class="nv">io</span><span class="o">=</span>10K/1.5K<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">1</span><span class="w">  </span>tps/user<span class="o">=</span><span class="m">309</span><span class="w"> </span><span class="nv">ttft</span><span class="o">=</span>213ms<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>1M<span class="w">   </span>▂▁██▇<span class="w">     </span>trialing<span class="w"> </span><span class="o">(</span><span class="m">5</span>/5<span class="o">)</span><span class="w">  </span><span class="m">2</span><span class="w"> </span>min<span class="w"> </span>ago
-<span class="w"> </span>qwen35-pro6000<span class="w">     </span>092c792b<span class="w">  </span>Qwen/Qwen3.5-397B-A17B<span class="w">          </span><span class="nv">io</span><span class="o">=</span>8K/1K<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">64</span><span class="w">    </span>tps/user<span class="o">=</span><span class="m">19</span>.6<span class="w"> </span><span class="nv">ttft</span><span class="o">=</span><span class="m">3</span>.43s<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>32K<span class="w"> </span>▁▂▅▇█··<span class="w">   </span>verified<span class="w"> </span><span class="o">(</span><span class="m">7</span><span class="o">)</span><span class="w">    </span><span class="m">3</span><span class="w"> </span>days<span class="w"> </span>ago
-<span class="w"> </span>qwen36-pro4500<span class="w">     </span>9ab0fa65<span class="w">  </span>Qwen/Qwen3.6-27B<span class="w">                </span><span class="nv">io</span><span class="o">=</span>1K/1K<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">8</span><span class="w">     </span>tps/user<span class="o">=</span><span class="m">57</span>.1<span class="w"> </span><span class="nv">ttft</span><span class="o">=</span>499ms<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>128K<span class="w"> </span>▁▄██▆·█<span class="w">  </span>verified<span class="w"> </span><span class="o">(</span><span class="m">7</span><span class="o">)</span><span class="w">    </span><span class="m">4</span><span class="w"> </span>days<span class="w"> </span>ago
-<span class="w"> </span>qwen3-32b-5090<span class="w">     </span>f91d6b60<span class="w">  </span>Qwen/Qwen3-32B<span class="w">                  </span><span class="nv">io</span><span class="o">=</span>1K/512<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">8</span><span class="w">    </span>tps/user<span class="o">=</span><span class="m">85</span>.8<span class="w"> </span><span class="nv">ttft</span><span class="o">=</span>368ms<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>32K<span class="w"> </span>▁▁▅▅▄▅▇▄▇█<span class="w"> </span>verified<span class="w"> </span><span class="o">(</span><span class="m">10</span><span class="o">)</span><span class="w">  </span><span class="m">2</span><span class="w"> </span>weeks<span class="w"> </span>ago
+<span class="w"> </span>NAME<span class="w">               </span>ID<span class="w">        </span>BASE<span class="w">                            </span>CONSTRAINTS<span class="w">          </span>BENCHMARK<span class="w">                                               </span>STATUS<span class="w">          </span>SUBMITTED
+<span class="w"> </span>dsv4-flash-b200<span class="w">    </span>c83375b4<span class="w">  </span>deepseek-ai/DeepSeek-V4-Flash<span class="w">   </span><span class="nv">io</span><span class="o">=</span>10K/1.5K<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">4</span>..16<span class="w">  </span>tps/user<span class="o">=</span><span class="m">319</span>..570<span class="w"> </span><span class="nv">ttft</span><span class="o">=</span>213ms..465ms<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>1M<span class="w">  </span>▂▁██▇<span class="w">       </span>trialing<span class="w"> </span><span class="o">(</span><span class="m">5</span>/5<span class="o">)</span><span class="w">  </span><span class="m">2</span><span class="w"> </span>min<span class="w"> </span>ago
+<span class="w"> </span>qwen35-pro6000<span class="w">     </span>092c792b<span class="w">  </span>Qwen/Qwen3.5-397B-A17B<span class="w">          </span><span class="nv">io</span><span class="o">=</span>8K/1K<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">16</span>..64<span class="w">    </span>tps/user<span class="o">=</span><span class="m">19</span>.6..41.2<span class="w"> </span><span class="nv">ttft</span><span class="o">=</span><span class="m">1</span>.21s..3.43s<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>32K<span class="w">  </span>▁▂▅▇█··<span class="w">  </span>verified<span class="w"> </span><span class="o">(</span><span class="m">7</span><span class="o">)</span><span class="w">    </span><span class="m">3</span><span class="w"> </span>days<span class="w"> </span>ago
+<span class="w"> </span>qwen36-pro4500<span class="w">     </span>9ab0fa65<span class="w">  </span>Qwen/Qwen3.6-27B<span class="w">                </span><span class="nv">io</span><span class="o">=</span>1K/1K<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">2</span>..8<span class="w">      </span>tps/user<span class="o">=</span><span class="m">57</span>.1..94.3<span class="w"> </span><span class="nv">ttft</span><span class="o">=</span>312ms..499ms<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>128K<span class="w"> </span>▁▄██▆·█<span class="w">  </span>verified<span class="w"> </span><span class="o">(</span><span class="m">7</span><span class="o">)</span><span class="w">    </span><span class="m">4</span><span class="w"> </span>days<span class="w"> </span>ago
+<span class="w"> </span>qwen3-32b-5090<span class="w">     </span>f91d6b60<span class="w">  </span>Qwen/Qwen3-32B<span class="w">                  </span><span class="nv">io</span><span class="o">=</span>1K/512<span class="w"> </span><span class="nv">c</span><span class="o">=</span><span class="m">8</span><span class="w">        </span>tps/user<span class="o">=</span><span class="m">85</span>.8<span class="w"> </span><span class="nv">ttft</span><span class="o">=</span>368ms<span class="w"> </span><span class="nv">ctx</span><span class="o">=</span>32K<span class="w">            </span>▁▁▅▅▄▅▇▄▇█<span class="w">  </span>verified<span class="w"> </span><span class="o">(</span><span class="m">10</span><span class="o">)</span><span class="w">   </span><span class="m">2</span><span class="w"> </span>weeks<span class="w"> </span>ago
 </code></pre></div>
 
 </div>
 
 <p>The <code>CONSTRAINTS</code> column is what the creation was asked for, and <code>BENCHMARK</code> is the best trial so far. <code>tps/user</code> is the steady decode rate, measured as one second divided by the mean time per output token, so it excludes the time to the first token.</p>
-<p>The glyphs after the benchmark are one per trial: height is throughput, a yellow bar is a trial whose benchmark broke a constraint, and a red <code>·</code> is one that produced no benchmark at all. The shape shows whether a run converged or wandered.</p>
-<p>Pass <code>-w</code> to watch in realtime, <code>-v</code> for more detail, or <code>--json</code> for complete preset objects. Filter with <code>--base</code> or <code>--repo</code>.</p>
+<p>When <code>concurrency</code> is a list, <code>CONSTRAINTS</code> shows it as <code>c=min..max</code>, and the <code>BENCHMARK</code> metrics become ranges over the concurrencies that met the constraints, e.g. <code>tps/user=min..max</code> and <code>ttft=min..max</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">Sparkline legend</p>
+<p>Each bar in the sparklines represents one trial. The bar height is the trial's highest tok/s across concurrency values that met the constraints.</p>
+<table>
+<thead>
+<tr>
+<th>Bar color</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red</td>
+<td>A trial that broke constraints at every concurrency.</td>
+</tr>
+<tr>
+<td>Green</td>
+<td>The best trial that met the constraints.</td>
+</tr>
+<tr>
+<td>Gray</td>
+<td>A trial that met the constraints but had lower tok/s than the best trial.</td>
+</tr>
+<tr>
+<td>Yellow</td>
+<td>The best trial, if it broke constraints at every concurrency.</td>
+</tr>
+</tbody>
+</table>
+<p>A red <code>·</code> represets a trial that produced no benchmark.</p>
+</div>
+<p>For detailed benchmark data at each concurrency, pass <code>--json</code> to <code>dstack preset get</code>.</p>
+<p>To watch in realtime, use <code>-w</code> with <code>dstack preset</code>. Filter with <code>--base</code> or <code>--repo</code>. Also, use <code>-v</code> for verbose output.</p>
 <h3 id="delete-presets">Delete presets<a class="headerlink" href="#delete-presets" title="Permanent link">&para;</a></h3>
 <p>Delete a preset by ID or name, or all presets for a base model with <code>--base</code>:</p>
 <div class="termy">
@@ -5667,7 +5699,6 @@ and <a href="https://skills.sh/dstackai/dstack/dstack-presets"><code>dstack-pres
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Currently, the agent doesn't upload compiled binaries anywhere; patches compile at runtime</li>
-<li>Doesn't support ranges for <code>concurrency</code></li>
 </ul>
 <blockquote>
 <p>Report bugs and request features on <a href="https://github.com/dstackai/dstack/issues">GitHub</a>, and ask questions on <a href="https://discord.gg/u8SmfwPpMd">Discord</a>.</p>

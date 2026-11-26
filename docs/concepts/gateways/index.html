@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/dstack-fav-32.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1346,6 +1346,19 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#opentelemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          OpenTelemetry
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1357,6 +1370,19 @@
       
         <span class="md-typeset">
           Export gateways
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meter-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          Meter tokens
         </span>
       
     </span>
@@ -5066,6 +5092,19 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#opentelemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          OpenTelemetry
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5077,6 +5116,19 @@
       
         <span class="md-typeset">
           Export gateways
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#meter-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          Meter tokens
         </span>
       
     </span>
@@ -5447,6 +5499,37 @@ For self-hosted Kubernetes, you must provide a load balancer by yourself.</p>
 </div>
 
 <p>Replicated gateways do not support automatic certificate issuance via Let's Encrypt (<code>certificate: { type: lets-encrypt }</code>). For TLS termination, use an external load balancer or one of the other <a href="#certificate">certificate types</a>.</p>
+<h3 id="opentelemetry">OpenTelemetry<a class="headerlink" href="#opentelemetry" title="Permanent link">&para;</a></h3>
+<p>The gateway can export its traces, logs, and metrics via OTLP over HTTP.</p>
+<div editor-title="gateway.dstack.yml">
+
+<div class="highlight"><pre><span></span><code><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gateway</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example-gateway</span>
+
+<span class="nt">backend</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">aws</span>
+<span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eu-west-1</span>
+
+<span class="nt">domain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example.com</span>
+
+<span class="nt">otel</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://otlp.example.com:4318</span>
+<span class="w">  </span><span class="nt">headers</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Authorization</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Bearer ${{ secrets.otlp_token }}</span>
+<span class="w">  </span><span class="nt">traces</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">logs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">metrics</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+
+</div>
+
+<div class="admonition warning">
+<p class="admonition-title">Use secrets for credentials</p>
+<p>The <code>otel</code> configuration is visible to everyone who can view the gateway, including members of
+projects the gateway is <a href="../exports/">exported</a> to. Store credentials, such as authorization
+headers, in <a href="../secrets/">secrets</a> and reference them as <code>${{ secrets.&lt;name&gt; }}</code>. Only the
+references are visible, not the secret values.</p>
+</div>
+<p>Telemetry is reported with <code>service.name</code> set to <code>dstack-gateway</code> and resource attributes identifying the gateway and its replica.</p>
 <div class="admonition info">
 <p class="admonition-title">Reference</p>
 <p>For all gateway configuration options, refer to the <a href="../../reference/dstack.yml/gateway/">reference</a>.</p>
@@ -5454,6 +5537,15 @@ For self-hosted Kubernetes, you must provide a load balancer by yourself.</p>
 <h2 id="export-gateways">Export gateways<a class="headerlink" href="#export-gateways" title="Permanent link">&para;</a></h2>
 <p>Gateways can be exported to other projects, allowing those projects to use the exported gateways
 for running services. See <a href="../exports/">Exports</a> for more details.</p>
+<h2 id="meter-tokens">Meter tokens<a class="headerlink" href="#meter-tokens" title="Permanent link">&para;</a></h2>
+<p>Gateways meter the input, cached input, and output tokens of requests to the project's
+<a href="../services/#model">model endpoint</a>, per user and model. Requests to
+<a href="../exports/#imported-models">imported models</a> are metered under the importer project.
+Project admins can view the tokens on the <code>Metering</code> tab of the model's page.</p>
+<p>To meter cached input tokens, make sure the model reports them, e.g. by passing <code>--enable-cache-report</code> to SGLang or <code>--enable-prompt-tokens-details</code> to vLLM.</p>
+<blockquote>
+<p>Token metering is only supported in <a href="https://dstack.ai/products/sky/">dstack Sky</a> and <a href="https://dstack.ai/products/factory/">dstack Factory</a>.</p>
+</blockquote>
 <h2 id="manage-gateways">Manage gateways<a class="headerlink" href="#manage-gateways" title="Permanent link">&para;</a></h2>
 <h3 id="list-gateways">List gateways<a class="headerlink" href="#list-gateways" title="Permanent link">&para;</a></h3>
 <p>The <a href="../../reference/cli/dstack/gateway/#dstack-gateway-list"><code>dstack gateway list</code></a> command lists existing gateways and their status.</p>

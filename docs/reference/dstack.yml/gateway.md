@@ -15,6 +15,7 @@ The `gateway` configuration type allows creating and updating [gateways](../../c
 ###### [`certificate`](#certificate) - (Optional) `object` The SSL certificate configuration. Set to `null` to disable. Defaults to `type: lets-encrypt`. { #_certificate data-toc-label='certificate' class='reference-item' }
 ###### `replicas` - (Optional) `int` The number of gateway replicas. Defaults to `1`. { #replicas data-toc-label='replicas' class='reference-item' }
 ###### `tags` - (Optional) `dict` The custom tags to associate with the gateway. The tags are also propagated to the underlying backend resources. If there is a conflict with backend-level tags, does not override them. { #tags data-toc-label='tags' class='reference-item' }
+###### [`otel`](#otel) - (Optional) `object` The OpenTelemetry export configuration of the gateway app. Can be updated in-place. { #_otel data-toc-label='otel' class='reference-item' }
 
 
 ### `certificate`
@@ -43,4 +44,15 @@ Set to `null` to disable certificates (e.g. for [private gateways](../../concept
 === "ALB"
 
     ###### `type` - (Required) `"alb"` Application Load Balancer. Must be `alb`. { #type data-toc-label='type' class='reference-item' }
+
+
+### `otel`
+
+###### `endpoint` - (Required) `str` The OTLP over HTTP endpoint, e.g. `https://otlp.example.com:4318`. Signal paths such as `/v1/traces` are appended to it. Can reference secrets, e.g. `${{ secrets.otlp_endpoint }}`. { #endpoint data-toc-label='endpoint' class='reference-item' }
+###### `headers` - (Optional) `dict` Headers sent with OTLP requests, e.g. for authorization. Values can reference secrets, e.g. `Bearer ${{ secrets.otlp_token }}`. { #headers data-toc-label='headers' class='reference-item' }
+###### `traces` - (Optional) `bool` Whether to export traces. Defaults to `false`. { #traces data-toc-label='traces' class='reference-item' }
+###### `logs` - (Optional) `bool` Whether to export logs. Defaults to `false`. { #logs data-toc-label='logs' class='reference-item' }
+###### `metrics` - (Optional) `bool` Whether to export metrics. Defaults to `false`. { #metrics data-toc-label='metrics' class='reference-item' }
+###### `traces_sample_rate` - (Optional) `float` The head sampling rate for traces. The default assumes sampling is done downstream, e.g. in an OTel Collector. Defaults to `1.0`. { #traces_sample_rate data-toc-label='traces_sample_rate' class='reference-item' }
+###### `traces_auth_sample_rate` - (Optional) `float` The head sampling rate for traces of authorization subrequests, which Nginx makes for every request to services with authorization enabled. Defaults to `0.01`. { #traces_auth_sample_rate data-toc-label='traces_auth_sample_rate' class='reference-item' }
 

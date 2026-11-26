@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/dstack-fav-32.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -5942,6 +5942,8 @@ If it's much larger than Prometheus' configured <code>timeInterval</code> (defau
 <code>rate()</code> queries may be empty. Set e.g. <code>OTEL_METRIC_EXPORT_INTERVAL=30000</code>,
 and make sure the datasource's <code>timeInterval</code> reflects the cadence you choose.</p>
 </details>
+<h4 id="gateways">Gateways<a class="headerlink" href="#gateways" title="Permanent link">&para;</a></h4>
+<p>Gateways can export their own telemetry. It is configured per gateway, see <a href="../../concepts/gateways/#opentelemetry">gateway OpenTelemetry</a>.</p>
 <h2 id="encryption">Encryption<a class="headerlink" href="#encryption" title="Permanent link">&para;</a></h2>
 <p>By default, <code>dstack</code> stores data in plaintext. To enforce encryption, you 
 specify one or more encryption keys.</p>

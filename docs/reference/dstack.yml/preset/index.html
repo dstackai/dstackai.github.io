@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/dstack-fav-32.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -5127,7 +5127,7 @@ used to create or apply a <a href="../../../concepts/presets/">preset</a>.</p>
 <h6 class="reference-item" id="max_ttft"><code>max_ttft</code> - (Optional) <code>int</code> The maximum p50 time to first token, in milliseconds, that any benchmark may report. Required for creation.<a class="headerlink" href="#max_ttft" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="trials"><code>trials</code> - (Optional) <code>int</code> The number of benchmarked trials during preset creation before the best one is promoted. Required for creation.<a class="headerlink" href="#trials" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="previous"><code>previous</code> - (Optional) <code>list[str]</code> The IDs of previous presets whose creation results the agent analyzes and improves on.<a class="headerlink" href="#previous" title="Permanent link">&para;</a></h6>
-<h6 class="reference-item" id="concurrency"><code>concurrency</code> - (Optional) <code>int</code> The number of simultaneous requests used for benchmarks during preset creation. Required for creation.<a class="headerlink" href="#concurrency" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="concurrency"><code>concurrency</code> - (Optional) <code>int | list[int]</code> List of simultaneous request counts used for benchmarks during preset creation. Required for creation.<a class="headerlink" href="#concurrency" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="input_tokens"><code>input_tokens</code> - (Optional) <code>int</code> The number of input tokens per request used for benchmarks during preset creation. Defaults to <code>1024</code>.<a class="headerlink" href="#input_tokens" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="output_tokens"><code>output_tokens</code> - (Optional) <code>int</code> The number of output tokens per request used for benchmarks during preset creation. Defaults to <code>1024</code>.<a class="headerlink" href="#output_tokens" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="shared_prefix_tokens"><code>shared_prefix_tokens</code> - (Optional) <code>int</code> How many of <code>input_tokens</code> are a prefix identical in every benchmark request, as a repeated system prompt or conversation history would be. Defaults to <code>0</code>, meaning every request is fully unique.<a class="headerlink" href="#shared_prefix_tokens" title="Permanent link">&para;</a></h6>
@@ -5195,6 +5195,7 @@ client-facing model name.</p>
 <h6 class="reference-item" id="offer_order"><code>offer_order</code> - (Optional) <code>"price" | "score"</code> Controls the order in which offers are considered for provisioning. Use <code>score</code> to prioritize the highest overall score first (the default order in the Vast.ai console), or <code>price</code> to prioritize the lowest-cost offers first. Lower-cost offers are often less reliable, so consider applying stricter filters when using <code>price</code>. Defaults to <code>score</code>.<a class="headerlink" href="#offer_order" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="min_reliability"><code>min_reliability</code> - (Optional) <code>float</code> The minimum reliability threshold for offers, on a scale from <code>0</code> to <code>1</code>. Defaults to <code>0.9</code>.<a class="headerlink" href="#min_reliability" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="min_score"><code>min_score</code> - (Optional) <code>int</code> The minimum overall score required for offers to be considered. The scoring scale varies and may require experimentation. Starting with a value in the low hundreds is generally recommended.<a class="headerlink" href="#min_score" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="min_inet_down"><code>min_inet_down</code> - (Optional) <code>int</code> The minimum download speed of the host in Mbit/s, as measured by Vast.ai. Useful when the workload downloads large files, such as model weights, on start. If not set, only hosts with download speeds above <code>128</code> are considered.<a class="headerlink" href="#min_inet_down" title="Permanent link">&para;</a></h6>
 
 
 

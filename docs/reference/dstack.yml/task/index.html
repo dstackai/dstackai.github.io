@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/dstack-fav-32.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -5309,6 +5309,7 @@ cannot be ignored with the <code>skip</code> action.</p>
 <h6 class="reference-item" id="offer_order"><code>offer_order</code> - (Optional) <code>"price" | "score"</code> Controls the order in which offers are considered for provisioning. Use <code>score</code> to prioritize the highest overall score first (the default order in the Vast.ai console), or <code>price</code> to prioritize the lowest-cost offers first. Lower-cost offers are often less reliable, so consider applying stricter filters when using <code>price</code>. Defaults to <code>score</code>.<a class="headerlink" href="#offer_order" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="min_reliability"><code>min_reliability</code> - (Optional) <code>float</code> The minimum reliability threshold for offers, on a scale from <code>0</code> to <code>1</code>. Defaults to <code>0.9</code>.<a class="headerlink" href="#min_reliability" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="min_score"><code>min_score</code> - (Optional) <code>int</code> The minimum overall score required for offers to be considered. The scoring scale varies and may require experimentation. Starting with a value in the low hundreds is generally recommended.<a class="headerlink" href="#min_score" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="min_inet_down"><code>min_inet_down</code> - (Optional) <code>int</code> The minimum download speed of the host in Mbit/s, as measured by Vast.ai. Useful when the workload downloads large files, such as model weights, on start. If not set, only hosts with download speeds above <code>128</code> are considered.<a class="headerlink" href="#min_inet_down" title="Permanent link">&para;</a></h6>
 
 
 
