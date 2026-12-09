@@ -5,7 +5,7 @@ to configure [backends](../../concepts/backends.md) and other [server-level sett
 
 ## Root reference
 
-###### [`projects`](#projects) - (Required) `list[object]` The list of projects. { #_projects data-toc-label='projects' class='reference-item' }
+###### [`projects`](#projects) - (Optional) `list[object]` The list of projects. { #_projects data-toc-label='projects' class='reference-item' }
 ###### [`encryption`](#encryption) - (Optional) `object` The encryption config. { #_encryption data-toc-label='encryption' class='reference-item' }
 ###### [`default_permissions`](#default_permissions) - (Optional) `object` The default user permissions. { #_default_permissions data-toc-label='default_permissions' class='reference-item' }
 ###### `plugins` - (Optional) `list[str]` The server-side plugins to enable. { #plugins data-toc-label='plugins' class='reference-item' }
@@ -171,13 +171,25 @@ to configure [backends](../../concepts/backends.md) and other [server-level sett
 ###### `api_key` - (Required) `str` The Lium API key. { #api_key data-toc-label='api_key' class='reference-item' }
 
 
+##### `projects[n].backends[type=massedcompute]` { #massedcompute data-toc-label="massedcompute" }
+
+###### `type` - (Required) `"massedcompute"` The type of backend. Must be `massedcompute`. { #type data-toc-label='type' class='reference-item' }
+###### [`creds`](#massedcompute-creds) - (Required) `object` The credentials. { #_creds data-toc-label='creds' class='reference-item' }
+
+
+###### `projects[n].backends[type=massedcompute].creds` { #massedcompute-creds data-toc-label="creds" }
+
+###### `type` - (Required) `"api_key"` The type of credentials. Must be `api_key`. { #type data-toc-label='type' class='reference-item' }
+###### `api_key` - (Required) `str` The MassedCompute API key. { #api_key data-toc-label='api_key' class='reference-item' }
+
+
 ##### `projects[n].backends[type=nebius]` { #nebius data-toc-label="nebius" }
 
 ###### `type` - (Required) `"nebius"` The type of backend. Must be `nebius`. { #type data-toc-label='type' class='reference-item' }
 ###### `projects` - (Optional) `list[str]` The list of allowed Nebius project IDs. Omit to use the default project in each region. The project is considered default if it is the only project in the region or if its name starts with `default`. { #projects data-toc-label='projects' class='reference-item' }
 ###### `regions` - (Optional) `list[str]` The list of allowed Nebius regions. Omit to allow all regions. { #regions data-toc-label='regions' class='reference-item' }
 ###### `fabrics` - (Optional) `list[str]` The list of allowed fabrics for InfiniBand clusters. Omit to allow all fabrics. { #fabrics data-toc-label='fabrics' class='reference-item' }
-###### `capacity_advisor` - (Optional) `bool` Use Nebius Capacity Advisor to check quota and capacity when collecting offers. Defaults to `false`. { #capacity_advisor data-toc-label='capacity_advisor' class='reference-item' }
+###### `capacity_advisor` - (Optional) `bool` Use Nebius Capacity Advisor to check quota and capacity when collecting offers. Defaults to `true`. { #capacity_advisor data-toc-label='capacity_advisor' class='reference-item' }
 ###### `tags` - (Optional) `dict` The tags (labels) that will be assigned to resources created by `dstack`. { #tags data-toc-label='tags' class='reference-item' }
 ###### [`creds`](#nebius-creds) - (Required) `object` The credentials. { #_creds data-toc-label='creds' class='reference-item' }
 
@@ -195,7 +207,7 @@ to configure [backends](../../concepts/backends.md) and other [server-level sett
 ##### `projects[n].backends[type=runpod]` { #runpod data-toc-label="runpod" }
 
 ###### `regions` - (Optional) `list[str]` The list of Runpod regions. Omit to use all regions. { #regions data-toc-label='regions' class='reference-item' }
-###### `community_cloud` - (Optional) `bool` Whether Community Cloud offers can be suggested in addition to Secure Cloud. Defaults to `false`. { #community_cloud data-toc-label='community_cloud' class='reference-item' }
+###### `community_cloud` - (Optional) `bool` Deprecated and ignored since 0.22.10. Only Secure Cloud offers are suggested. Will be removed in future versions. { #community_cloud data-toc-label='community_cloud' class='reference-item' }
 ###### [`creds`](#runpod-creds) - (Required) `object` The credentials. { #_creds data-toc-label='creds' class='reference-item' }
 
 
@@ -339,6 +351,7 @@ to configure [backends](../../concepts/backends.md) and other [server-level sett
 
 ###### `hostname` - (Optional) `str` The external IP address or hostname of any node. { #hostname data-toc-label='hostname' class='reference-item' }
 ###### `port` - (Optional) `int` Any port accessible outside of the cluster. { #port data-toc-label='port' class='reference-item' }
+###### `image` - (Optional) `str` The jump pod's image, with OpenSSH `sshd`. Defaults to `testcontainers/sshd:1.4.0@sha256:bdae17f702908bee93c877ab3e97eddd782e2fb5bdd23a9f29869b9a87b30acd`. { #image data-toc-label='image' class='reference-item' }
 ###### `cpu` - (Optional) `str` The jump pod's CPU request and limit, as a Kubernetes quantity, e.g., `1`, `500m`. Defaults to `500m`. { #cpu data-toc-label='cpu' class='reference-item' }
 ###### `memory` - (Optional) `str` The jump pod's memory request and limit, as a Kubernetes quantity, e.g., `2Gi`, `512Mi`. Defaults to `1Gi`. { #memory data-toc-label='memory' class='reference-item' }
 ###### `node_selector` - (Optional) `list[str]` The labels that the jump pod's node must have. Each item is `key=value`, `key=` (an empty value), or `key` (any value). { #node_selector data-toc-label='node_selector' class='reference-item' }
@@ -349,6 +362,7 @@ to configure [backends](../../concepts/backends.md) and other [server-level sett
 
 ###### `hostname` - (Optional) `str` The external IP address or hostname of any node. { #hostname data-toc-label='hostname' class='reference-item' }
 ###### `port` - (Optional) `int` Any port accessible outside of the cluster. { #port data-toc-label='port' class='reference-item' }
+###### `image` - (Optional) `str` The jump pod's image, with OpenSSH `sshd`. Defaults to `testcontainers/sshd:1.4.0@sha256:bdae17f702908bee93c877ab3e97eddd782e2fb5bdd23a9f29869b9a87b30acd`. { #image data-toc-label='image' class='reference-item' }
 ###### `cpu` - (Optional) `str` The jump pod's CPU request and limit, as a Kubernetes quantity, e.g., `1`, `500m`. Defaults to `500m`. { #cpu data-toc-label='cpu' class='reference-item' }
 ###### `memory` - (Optional) `str` The jump pod's memory request and limit, as a Kubernetes quantity, e.g., `2Gi`, `512Mi`. Defaults to `1Gi`. { #memory data-toc-label='memory' class='reference-item' }
 ###### `node_selector` - (Optional) `list[str]` The labels that the jump pod's node must have. Each item is `key=value`, `key=` (an empty value), or `key` (any value). { #node_selector data-toc-label='node_selector' class='reference-item' }

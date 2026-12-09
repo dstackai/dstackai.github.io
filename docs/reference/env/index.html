@@ -187,7 +187,7 @@
           <div class="md-banner__inner md-grid md-typeset">
             
             
-<a href="/blog/glm53-gb200-nvl72-coding-agents/">Serve GLM-5.3 Coding Agents Faster and Cheaper on GB200 NVL72<span class="icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m12.5 5.5 6.5 6.5-6.5 6.5"/></svg></span></a>
+<a href="/blog/dstack-factory/">Introducing dstack Factory: the open AI factory stack<span class="icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m12.5 5.5 6.5 6.5-6.5 6.5"/></svg></span></a>
 
           </div>
           
@@ -5064,6 +5064,7 @@ via <code>dstack server</code> or deployed using Docker.</p>
 <li><code id="DSTACK_SERVICE_CLIENT_TIMEOUT">DSTACK_SERVICE_CLIENT_TIMEOUT</code> – How long (in seconds) the in-server proxy and gateways wait for a service replica to send data. Defaults to 300.</li>
 <li><code id="DSTACK_FORBID_SERVICES_WITHOUT_GATEWAY">DSTACK_FORBID_SERVICES_WITHOUT_GATEWAY</code> – Forbids registering new services without a gateway if set to any value.</li>
 <li><code id="DSTACK_FORBID_DSTACK_IN_RUNS">DSTACK_FORBID_DSTACK_IN_RUNS</code> – Forbids submitting runs with <code>dstack: true</code> (dstack server access inside runs) if set to any value.</li>
+<li><code id="DSTACK_SERVER_FLEETS_PER_PROJECT_LIMIT">DSTACK_SERVER_FLEETS_PER_PROJECT_LIMIT</code> - The maximum number of fleets a project can have, including fleets that are being deleted. Creating a fleet over the limit fails. If unset, the number of fleets is not limited.</li>
 <li><code id="DSTACK_SERVER_CODE_UPLOAD_LIMIT">DSTACK_SERVER_CODE_UPLOAD_LIMIT</code> - The repo size limit when uploading diffs or local repos, in bytes. Set to <code>0</code> to disable size limits. Defaults to <code>2MiB</code>.</li>
 <li><code id="DSTACK_SERVER_LOG_QUOTA_PER_JOB_HOUR">DSTACK_SERVER_LOG_QUOTA_PER_JOB_HOUR</code> - The maximum size of logs a job can write per hour, in bytes. If exceeded, the job fails with the <code>log_quota_exceeded</code> termination reason. Set to <code>0</code> to disable the limit. Defaults to <code>50MiB</code>.</li>
 <li><code id="DSTACK_SERVER_S3_BUCKET">DSTACK_SERVER_S3_BUCKET</code> - The bucket that repo diffs will be uploaded to if set. If unset, diffs are uploaded to the database.</li>
@@ -5080,6 +5081,7 @@ via <code>dstack server</code> or deployed using Docker.</p>
 <li><code id="DSTACK_SERVER_INSTANCE_HEALTH_TTL_SECONDS">DSTACK_SERVER_INSTANCE_HEALTH_TTL_SECONDS</code> – Maximum age of instance health checks.</li>
 <li><code id="DSTACK_SERVER_GATEWAY_MAX_REPLICAS">DSTACK_SERVER_GATEWAY_MAX_REPLICAS</code> - Maximum number of replicas allowed for a gateway. Defaults to <code>9</code>.</li>
 <li><code id="DSTACK_SERVER_INSTANCE_HEALTH_MIN_COLLECT_INTERVAL_SECONDS">DSTACK_SERVER_INSTANCE_HEALTH_MIN_COLLECT_INTERVAL_SECONDS</code> – Minimum time interval between consecutive health checks of the same instance.</li>
+<li><code id="DSTACK_SERVER_JOB_DISCONNECTED_RETRY_TIMEOUT_SECONDS">DSTACK_SERVER_JOB_DISCONNECTED_RETRY_TIMEOUT_SECONDS</code> – How long a running job may stay unreachable before it is terminated. Defaults to <code>120</code>.</li>
 <li><code id="DSTACK_SERVER_EVENTS_TTL_SECONDS">DSTACK_SERVER_EVENTS_TTL_SECONDS</code> - Maximum age of event records. Set to <code>0</code> to disable event storage. Defaults to 30 days.</li>
 <li><code id="DSTACK_SERVER_ORPHAN_CLEANUP_MODE">DSTACK_SERVER_ORPHAN_CLEANUP_MODE</code> – Controls the cleanup of cloud resources that <code>dstack</code> created but no longer tracks, e.g. after the server crashed during provisioning or failed to terminate an instance. <code>report</code> emits events about such resources, <code>delete</code> also deletes them, and <code>off</code> disables the cleanup. Resources are recognized by the tags (or names) <code>dstack</code> sets on them, so a resource created by copying the tags of a <code>dstack</code> instance is treated as an orphan and deleted in <code>delete</code> mode. Defaults to <code>report</code>. Currently supported for the <code>aws</code>, <code>azure</code>, <code>gcp</code>, <code>kubernetes</code>, <code>nebius</code>, and <code>runpod</code> backends.</li>
 <li><code id="DSTACK_SERVER_ORPHAN_CLEANUP_INTERVAL_SECONDS">DSTACK_SERVER_ORPHAN_CLEANUP_INTERVAL_SECONDS</code> – Minimum interval between orphan cleanups of the same backend. A backend is cleaned up only after instances were provisioned or terminated in its project. Defaults to <code>3600</code>.</li>
