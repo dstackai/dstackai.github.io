@@ -63,17 +63,17 @@
     
       <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.32.0/swagger-ui.css">
     
-      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+      <link rel="stylesheet" href="/assets/stylesheets/extra.css">
     
-      <link rel="stylesheet" href="../../assets/stylesheets/swagger.css">
+      <link rel="stylesheet" href="/assets/stylesheets/swagger.css">
     
-      <link rel="stylesheet" href="../../assets/stylesheets/termynal.css">
+      <link rel="stylesheet" href="/assets/stylesheets/termynal.css">
     
-      <link rel="stylesheet" href="../../assets/stylesheets/landing.css">
+      <link rel="stylesheet" href="/assets/stylesheets/landing.css">
     
-      <link rel="stylesheet" href="../../assets/stylesheets/pricing.css">
+      <link rel="stylesheet" href="/assets/stylesheets/pricing.css">
     
-      <link rel="stylesheet" href="../../assets/stylesheets/cloudscape-docs.css">
+      <link rel="stylesheet" href="/assets/stylesheets/cloudscape-docs.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -106,10 +106,11 @@
   };
   try { window.__dstackApplyTheme(localStorage.getItem('dstack-theme') === 'dark', false); } catch (e) {}
 </script>
-<link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/GeistPixel-Circle.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/GeistPixel-Circle.woff2" as="font" type="font/woff2" crossorigin>
+
 
 
 
@@ -199,6 +200,13 @@
     
     
     
+    
+      
+    
+    
+    
+    
+    
     <a href="/" title="dstack" class="md-header__button md-logo" aria-label="dstack" data-md-component="logo">
       
   <img src="../../assets/images/dstack-logo-notext.svg" alt="logo">
@@ -216,6 +224,7 @@
           <a href="/" class="md-ellipsis">
             dstack
           </a>
+          
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
@@ -223,6 +232,32 @@
               Introducing dstack Factory: the open AI factory stack
             
           </span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="cs-products-menu">
+      <button type="button" class="cs-products-menu__trigger" id="cs-products-trigger" aria-label="Docs: dstack" aria-haspopup="menu" aria-expanded="false" aria-controls="cs-products-popup">
+        dstack
+        <span class="cs-products-menu__icon">
+          <svg class="cs-products-menu__caret" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg>
+        </span>
+      </button>
+      <div class="cs-products-menu__popup" id="cs-products-popup" role="menu" aria-labelledby="cs-products-trigger">
+        <div class="gs-rail">
+          
+            
+              <div class="gs-rail__group">Self-hosted</div>
+            
+            
+            <a class="gs-opt gs-opt--feat gs-opt--on" role="menuitem" tabindex="-1" href="/docs/" aria-current="true">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack</span>
+                <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
         </div>
       </div>
     </div>
@@ -298,49 +333,6 @@
   </div>
 </div>
     
-
-    
-    <div class="cs-products-menu">
-      <button type="button" class="cs-products-menu__trigger" id="cs-products-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="cs-products-popup">
-        Products
-        <span class="cs-products-menu__icon">
-          <svg class="cs-products-menu__caret" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg>
-        </span>
-      </button>
-      <div class="cs-products-menu__popup" id="cs-products-popup" role="menu" aria-labelledby="cs-products-trigger">
-        <div class="gs-rail">
-          <div class="gs-rail__group">Self-hosted</div>
-          <a class="gs-opt gs-opt--feat" role="menuitem" tabindex="-1" href="/docs/installation">
-            <span class="gs-opt__ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-            </span>
-            <span class="gs-opt__body">
-              <span class="gs-opt__name">dstack</span>
-              <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
-            </span>
-          </a>
-          <a class="gs-opt gs-opt--row external-skip" role="menuitem" tabindex="-1" href="/products/factory" target="_blank" rel="noreferrer">
-            <span class="gs-opt__ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>
-            </span>
-            <span class="gs-opt__body">
-              <span class="gs-opt__name">dstack Factory</span>
-              <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
-            </span>
-          </a>
-          <div class="gs-rail__group">Hosted by us</div>
-          <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/products/sky" target="_blank" rel="noreferrer">
-            <span class="gs-opt__ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-            </span>
-            <span class="gs-opt__body">
-              <span class="gs-opt__name">dstack Sky</span>
-              <span class="gs-opt__desc">Unified access to GPU clouds. Better prices and one billing.</span>
-            </span>
-          </a>
-        </div>
-      </div>
-    </div>
 
     
     
@@ -5000,7 +4992,7 @@ $<span class="w"> </span>dstack<span class="w"> </span>apply<span class="w"> </s
     <div class="tx-footer__top">
       <div class="tx-footer__brand">
         <a class="tx-footer__logo" href="/" aria-label="dstack home">
-          <img src="../../assets/images/dstack-logo-notext.svg" alt="">
+          <img src="/assets/images/dstack-logo-notext.svg" alt="">
           <span>dstack</span>
         </a>
         
@@ -5141,11 +5133,11 @@ $<span class="w"> </span>dstack<span class="w"> </span>apply<span class="w"> </s
       
         <script src="https://unpkg.com/swagger-ui-dist@5.32.0/swagger-ui-bundle.js"></script>
       
-        <script src="../../assets/javascripts/swagger.js"></script>
+        <script src="/assets/javascripts/swagger.js"></script>
       
-        <script src="../../assets/javascripts/extra.js"></script>
+        <script src="/assets/javascripts/extra.js"></script>
       
-        <script src="../../assets/javascripts/pricing.js"></script>
+        <script src="/assets/javascripts/pricing.js"></script>
       
     <script>
   window.addEventListener('storage', function (e) {
