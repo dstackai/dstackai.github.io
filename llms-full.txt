@@ -355,11 +355,11 @@ Before you submit runs, you have to create [fleets](concepts/fleets.md).
 === "SSH fleet"
     If you have a group of on-prem servers accessible via SSH, you can create an SSH fleet as follows:
 
-    <div editor-title="fleets.dstack.yml"> 
+    <div editor-title="fleet.dstack.yml">
     
     ```yaml
     type: fleet
-    name: my-fleet
+    name: default
 
     ssh_config:
       user: ubuntu
@@ -381,9 +381,9 @@ Before you submit runs, you have to create [fleets](concepts/fleets.md).
     Provisioning...
     ---> 100%
 
-      FLEET     INSTANCE  GPU             PRICE  STATUS  CREATED 
-      my-fleet  0         L4:24GB (spot)  $0     idle    3 mins ago      
-                1         L4:24GB (spot)  $0     idle    3 mins ago    
+      FLEET     INSTANCE  GPU             PRICE  STATUS  CREATED
+      default   0         L4:24GB (spot)  $0     idle    3 mins ago
+                1         L4:24GB (spot)  $0     idle    3 mins ago
     ```
 
     </div>
@@ -406,6 +406,7 @@ Before you submit runs, you have to create [fleets](concepts/fleets.md).
     ```yaml
     type: dev-environment
     name: vscode
+    fleets: [default]
     
     # If `image` is not specified, dstack uses its default image
     python: "3.11"
@@ -419,6 +420,12 @@ Before you submit runs, you have to create [fleets](concepts/fleets.md).
     ```
 
     </div>
+
+    > When submitting a run, specify fleets explicitly using [`fleets`](concepts/dev-environments.md#fleets)
+    > in the configuration or `--fleet` in `dstack apply`. Use `--fleet` when you don't want to hardcode
+    > fleet names in the configuration. Include only fleets you are considering
+    > for the run. Listing all fleets, fleets unlikely to be used, or fleets with overlapping
+    > configurations is not recommended.
 
     Apply the configuration via `dstack apply`:
 
@@ -455,6 +462,7 @@ Before you submit runs, you have to create [fleets](concepts/fleets.md).
     ```yaml
     type: task
     name: streamlit
+    fleets: [default]
     
     # If `image` is not specified, dstack uses its default image
     python: "3.11"
@@ -474,6 +482,12 @@ Before you submit runs, you have to create [fleets](concepts/fleets.md).
     ```
 
     </div>
+
+    > When submitting a run, specify fleets explicitly using [`fleets`](concepts/tasks.md#fleets)
+    > in the configuration or `--fleet` in `dstack apply`. Use `--fleet` when you don't want to hardcode
+    > fleet names in the configuration. Include only fleets you are considering
+    > for the run. Listing all fleets, fleets unlikely to be used, or fleets with overlapping
+    > configurations is not recommended.
 
     By default, tasks run on a single instance. To run a multi-node task, specify
     [`nodes`](concepts/tasks.md#nodes) or define multiple [node groups](concepts/tasks.md#node-groups), and `dstack` will run it on a cluster.
@@ -514,6 +528,7 @@ Before you submit runs, you have to create [fleets](concepts/fleets.md).
     ```yaml
     type: service
     name: qwen36-service
+    fleets: [default]
 
     image: lmsysorg/sglang:v0.5.10.post1
 
@@ -536,6 +551,12 @@ Before you submit runs, you have to create [fleets](concepts/fleets.md).
     ```
 
     </div>
+
+    > When submitting a run, specify fleets explicitly using [`fleets`](concepts/services.md#fleets)
+    > in the configuration or `--fleet` in `dstack apply`. Use `--fleet` when you don't want to hardcode
+    > fleet names in the configuration. Include only fleets you are considering
+    > for the run. Listing all fleets, fleets unlikely to be used, or fleets with overlapping
+    > configurations is not recommended.
 
     By default, a service runs a single replica. To run multiple replicas, specify
     [`replicas`](concepts/services.md#replicas) or define multiple [replica groups](concepts/services.md#replica-groups), and `dstack` will run them behind a single endpoint.
@@ -650,6 +671,11 @@ There are two ways to configure AWS: using an access key or using the default cr
     ```
     
     </div>
+
+Hyderabad (`ap-south-2`) and Jakarta (`ap-southeast-3`) are also supported. These are
+[opt-in AWS regions](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html):
+enable them in your AWS account, then add them to the backend's `regions` list.
+They are not included when `regions` is omitted.
 
 ??? info "Required permissions"
     The following AWS policy permissions are sufficient for `dstack` to work:
@@ -1189,6 +1215,9 @@ gcloud projects list --format="json(projectId)"
     compute.regionTargetHttpsProxies.delete
     compute.regionTargetHttpsProxies.use
     ```
+
+    Grant `compute.zoneOperations.list` to let `dstack` detect Spot preemptions during VM startup
+    and apply an `interruption` retry policy.
 
     If you plan to use TPUs, additional permissions are required:
 
@@ -2368,6 +2397,10 @@ To create a fleet, define its configuration in a YAML file. The filename must en
 
     </div>
 
+    > To explore matching offers from configured backends before creating the fleet, use
+    > [`dstack offer`](../reference/cli/dstack/offer.md) without `--fleet`.
+    > Use `--gpu`, `--backend`, and [other arguments](../reference/cli/dstack/offer.md#usage) to filter offers.
+
     Pass the fleet configuration to `dstack apply`:
 
     <div class="termy">
@@ -2894,7 +2927,7 @@ $ dstack offer --gpu H100 --fleet my-fleet
 
 </div>
 
-Use `--group-by gpu,backend` to aggregate offers.
+Repeat `--fleet` to include multiple fleets. Use `--group-by gpu,backend` to aggregate offers.
 
 !!! info "What's next?"
     1. Check [dev environments](dev-environments.md), [tasks](tasks.md), and
@@ -2930,6 +2963,7 @@ The filename must end with `.dstack.yml` (e.g. `.dstack.yml` or `dev.dstack.yml`
 type: dev-environment
 # The name is optional, if not specified, generated randomly
 name: vscode
+fleets: [my-fleet]
 
 python: "3.11"
 # Uncomment to use a custom Docker image
@@ -2946,6 +2980,9 @@ resources:
 ```
 
 </div>
+
+> Explicitly specify the fleets to consider for the run, either with `fleets` in the configuration
+> or `--fleet` in `dstack apply` (see [Fleets](#fleets)).
 
 To run a dev environment, pass the configuration to [`dstack apply`](../reference/cli/dstack/apply.md):
 
@@ -3094,8 +3131,8 @@ If vendor is omitted, `dstack` infers it from the model or defaults to `nvidia`.
     If you are using parallel communicating processes (e.g., dataloaders in PyTorch), you may need to configure 
     `shm_size`, e.g. set it to `16GB`.
 
-> If you’re unsure which offers (hardware configurations) are available from the configured backends, use the
-> [`dstack offer`](../reference/cli/dstack/offer.md#list-gpu-offers) command to list them.
+> To inspect offers (hardware configurations) available through the fleets you are considering for the run,
+> use [`dstack offer`](../reference/cli/dstack/offer.md#fleet-offers) with `--fleet NAME` (repeatable).
 
 ### Docker
 
@@ -3621,7 +3658,8 @@ The filename must end with `.dstack.yml` (e.g. `.dstack.yml` or `dev.dstack.yml`
 ```yaml
 type: task
 # The name is optional, if not specified, generated randomly
-name: trl-sft    
+name: trl-sft
+fleets: [my-fleet]
 
 python: 3.12
 
@@ -3646,6 +3684,9 @@ resources:
 ```
 
 </div>
+
+> Explicitly specify the fleets to consider for the run, either with `fleets` in the configuration
+> or `--fleet` in `dstack apply` (see [Fleets](#fleets)).
 
 To run a task, pass the configuration to [`dstack apply`](../reference/cli/dstack/apply.md):
 
@@ -4506,8 +4547,8 @@ If vendor is omitted, `dstack` infers it from the model or defaults to `nvidia`.
     If you are using parallel communicating processes (e.g., dataloaders in PyTorch), you may need to configure 
     `shm_size`, e.g. set it to `24GB`.
 
-> If you’re unsure which offers (hardware configurations) are available from the configured backends, use the
-> [`dstack offer`](../reference/cli/dstack/offer.md#list-gpu-offers) command to list them.
+> To inspect offers (hardware configurations) available through the fleets you are considering for the run,
+> use [`dstack offer`](../reference/cli/dstack/offer.md#fleet-offers) with `--fleet NAME` (repeatable).
 
 
 ### Spot policy
@@ -4680,6 +4721,7 @@ The filename must end with `.dstack.yml` (e.g. `.dstack.yml` or `dev.dstack.yml`
     ```yaml
     type: service
     name: qwen36
+    fleets: [my-fleet]
 
     image: lmsysorg/sglang:v0.5.10.post1
     commands:
@@ -4719,6 +4761,7 @@ The filename must end with `.dstack.yml` (e.g. `.dstack.yml` or `dev.dstack.yml`
     ```yaml
     type: service
     name: qwen36
+    fleets: [my-fleet]
 
     image: lmsysorg/sglang:v0.5.10-rocm720-mi30x
 
@@ -4757,6 +4800,9 @@ The filename must end with `.dstack.yml` (e.g. `.dstack.yml` or `dev.dstack.yml`
 
     The first startup on MI300X can take longer while SGLang compiles ROCm
     kernels.
+
+> Explicitly specify the fleets to consider for the run, either with `fleets` in the configuration
+> or `--fleet` in `dstack apply` (see [Fleets](#fleets)).
 
 <span id="replicas"></span>
 <span id="replicas-and-scaling"></span>
@@ -6003,8 +6049,8 @@ If vendor is omitted, `dstack` infers it from the model or defaults to `nvidia`.
     If you are using parallel communicating processes (e.g., dataloaders in PyTorch), you may need to configure
     `shm_size`, e.g. set it to `16GB`.
 
-> If you’re unsure which offers (hardware configurations) are available from the configured backends, use the
-> [`dstack offer`](../reference/cli/dstack/offer.md#list-gpu-offers) command to list them.
+> To inspect offers (hardware configurations) available through the fleets you are considering for the run,
+> use [`dstack offer`](../reference/cli/dstack/offer.md#fleet-offers) with `--fleet NAME` (repeatable).
 
 
 ### Spot policy
@@ -7937,7 +7983,7 @@ Currently, [fleets](fleets.md), [gateways](gateways.md), and [models](services.m
 ??? info "Limitations"
     - [Container-based](backends.md#container-based) backends of the exporter project cannot be used for fleet importers' runs.
     - Runs that mount [network volumes](volumes.md#network-volumes) cannot use imported backend fleets.
-    - Models cannot be added to [global exports](#global-exports).
+    - Global status cannot be removed from a [global export](#global-exports) that has models.
     - Importer projects can access an exported model only if its service uses the `openai` model format (the default) and a [gateway](gateways.md) whose `domain` doesn't include `${{ run.project_name }}`.
     - If the importer project runs a model with the same name on the same gateway, the project's own model is used.
 
@@ -8052,7 +8098,7 @@ $ dstack export create global-export --gateway shared-gateway --global
 
 </div>
 
-Only promoting an export to global requires the global admin role. Regular project admins can add or remove resources, remove global status, or delete the export.
+Only promoting an export to global requires the global admin role. Regular project admins can add or remove resources, remove global status, or delete the export. Global status cannot be removed from an export while it exports models.
 
 ### Export models
 
@@ -8070,6 +8116,29 @@ $ dstack export create my-models --model Qwen/Qwen3.8-27B-FP8 --importer team-b
 </div>
 
 Models are exported by name, so an export stays in place when the model's service is stopped, replaced, or not started yet.
+
+To bill importer projects per token and limit their requests and tokens, set the model's prices and quotas with `dstack export policy set`. Until then, the model is free and has no quotas, so to offer a model to all projects, set them before making the export [global](#global-exports):
+
+<div class="termy">
+
+```shell
+$ dstack export create public-models --model Qwen/Qwen3.8-27B-FP8
+ NAME           FLEETS  GATEWAYS  MODELS                IMPORTERS
+ public-models  -       -         Qwen/Qwen3.8-27B-FP8  -
+
+$ dstack export policy set public-models --model Qwen/Qwen3.8-27B-FP8 \
+    --price-input 0.15 --price-cached-input 0.03 --price-output 0.45 \
+    --requests-per-minute 600
+ EXPORT         MODEL                 PRICES            QUOTAS
+ public-models  Qwen/Qwen3.8-27B-FP8  0.15, 0.03, 0.45  600 req/min
+
+$ dstack export update public-models --set-global
+ NAME           FLEETS  GATEWAYS  MODELS                IMPORTERS
+ public-models  -       -         Qwen/Qwen3.8-27B-FP8  *
+
+```
+
+</div>
 
 ## Access imported resources
 
@@ -8225,7 +8294,9 @@ $ dstack fleet
 
 ??? info "Offers"
     Offers are available instance configurations that match resource
-    requirements.
+    requirements. Before creating a backend fleet, use
+    [`dstack offer`](../reference/cli/dstack/offer.md) without `--fleet` to
+    explore matching offers from configured backends:
 
     <div class="termy">
 
@@ -8235,12 +8306,17 @@ $ dstack fleet
 
     </div>
 
-    If no fleet is specified,
-    [`dstack offer`](../reference/cli/dstack/offer.md) shows offers from all
-    configured backends.
+    To inspect offers available through existing fleets, pass `--fleet`:
 
-    Use `--fleet NAME` to restrict offers to a fleet. Listing offers does not
-    create capacity.
+    <div class="termy">
+
+    ```shell
+    $ dstack offer --gpu H100 --fleet my-fleet
+    ```
+
+    </div>
+
+    Repeat `--fleet` to include multiple fleets.
 
 Define a fleet configuration in a YAML file. The filename must end with
 `.dstack.yml`, for example `fleet.dstack.yml`:
@@ -8285,12 +8361,19 @@ configuration. The example below submits a task.
 ```yaml
 type: task
 name: hello
+fleets: [default]
 
 commands:
   - echo hello world
 ```
 
 </div>
+
+> When submitting a run, specify fleets explicitly using [`fleets`](../concepts/tasks.md#fleets)
+> in the configuration or `--fleet` in `dstack apply`. Use `--fleet` when you don't want to hardcode
+> fleet names in the configuration. Include only fleets you are considering
+> for the run. Listing all fleets, fleets unlikely to be used, or fleets with overlapping
+> configurations is not recommended.
 
 Submit the run:
 
@@ -8460,8 +8543,8 @@ $ curl "&lt;server URL&gt;/api/project/&lt;project name&gt;/fleets/list" \
 
 ??? info "Offers"
     To check available offers via the HTTP API, call
-    [`/runs/get_plan`](../reference/http/runs.md) with the same lightweight
-    task specification used by `dstack offer`:
+    [`/runs/get_plan`](../reference/http/runs.md) with `for_offers_only: true`
+    and the same lightweight task specification used by `dstack offer`:
 
     <div class="termy">
 
@@ -8482,15 +8565,16 @@ $ curl "&lt;server URL&gt;/api/project/&lt;project name&gt;/fleets/list" \
               }
             }
           },
-          "max_offers": 5
+          "max_offers": 5,
+          "for_offers_only": true
         }'
     ```
 
     </div>
 
-    If `fleets` is not set in the run configuration, offers are returned from
-    all configured backends. Use `"fleets": ["default"]` to restrict offers to
-    a fleet.
+    Before creating a backend fleet, omit `fleets` to explore matching offers from
+    configured backends. To inspect offers available through existing fleets,
+    set `fleets` in `configuration` (e.g. `"fleets": ["default"]`).
 
     To group offers by GPU and other fields, use the
     [gpus](../reference/http/gpus.md) API.
@@ -8571,6 +8655,7 @@ $ curl "&lt;server URL&gt;/api/project/&lt;project name&gt;/runs/apply" \
           "run_name": "hello-api",
           "configuration": {
             "type": "task",
+            "fleets": ["cpu-fleet"],
             "commands": ["echo hello world"]
           }
         }
@@ -9326,15 +9411,15 @@ If you run `dstack apply` and don't see any instance offers, it means that
 `dstack` could not find instances that match the requirements in your configuration.
 Below are some of the reasons why this might happen.
 
-Feel free to use `dstack offer` to inspect available offers:
+Use `dstack offer` with `--fleet` to inspect offers available through the fleets
+selected for the run, using the run's resource filters. Repeat `--fleet` for multiple fleets:
 
 ```shell
-# All matching offers, ignoring fleet configurations
-$ dstack offer --gpu H100
-
-# Offers available through a specific fleet
 $ dstack offer --gpu H100 --fleet my-fleet
 ```
+
+If you are considering creating a new backend fleet, omit `--fleet` to explore
+matching offers from configured backends, without restricting them to existing fleet configurations.
 
 #### Cause 1: No backends
 
@@ -9534,8 +9619,12 @@ $ npx skills add dstackai/dstack
 
 ## Fleets
 
-By default, `dstack` picks a suitable fleet for the run. To use a specific fleet, pass `--fleet` to `dstack apply`,
-or set [`fleets`](../reference/dstack.yml/dev-environment.md#_fleets) in the run configuration.
+When submitting a run, specify fleets explicitly using [`fleets`](../reference/dstack.yml/dev-environment.md#_fleets)
+in the configuration or `--fleet` in `dstack apply`. Include only fleets you are considering
+for the run. Listing all fleets, fleets unlikely to be used, or fleets with overlapping
+configurations is not recommended.
+
+Use `--fleet` when you don't want to hardcode fleet names in the configuration:
 
 <div class="termy">
 
@@ -9544,6 +9633,8 @@ $ dstack apply -f .dstack.yml --fleet my-fleet
 ```
 
 </div>
+
+Repeat `--fleet` to specify more than one fleet.
 
 > To see the offers available through a fleet, use `dstack offer --fleet my-fleet`.
 
@@ -10045,8 +10136,8 @@ The GPU vendor is indicated by one of the following case-insensitive values:
 
 ## Offers
 
-If you're not sure which offers (hardware configurations) are available with the configured backends, use the
-[`dstack offer`](../reference/cli/dstack/offer.md#list-gpu-offers) command.
+Before creating a backend fleet, use [`dstack offer`](../reference/cli/dstack/offer.md#list-gpu-offers)
+without `--fleet` to explore matching offers (hardware configurations) from configured backends:
 
 <div class="termy">
 
@@ -10072,11 +10163,21 @@ Getting offers...
 
 </div>
 
-By default, `dstack offer` ignores fleet configurations and shows all available offers that match the request.
-To inspect offers available through a specific fleet, pass `--fleet NAME`.
+To inspect offers available through existing fleets, pass `--fleet`:
+
+<div class="termy">
+
+```shell
+$ dstack offer --gpu H100 --fleet my-fleet
+```
+
+</div>
+
+Repeat `--fleet` to include multiple fleets.
 
 ??? info "Grouping offers"
     Use `--group-by` to aggregate offers. Accepted values: `gpu`, `backend`, `region`, and `count`.
+    Add `--fleet NAME` to group offers available through a selected fleet.
 
     <div class="termy">
 

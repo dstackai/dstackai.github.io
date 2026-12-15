@@ -212,6 +212,8 @@
         
       
     
+      
+    
     
     
     
@@ -270,6 +272,16 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack</span>
                 <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/factory/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Factory</span>
+                <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
               </span>
             </a>
           
@@ -5063,6 +5075,7 @@ via <code>dstack server</code> or deployed using Docker.</p>
 <li><code id="DSTACK_FORBID_SERVICES_WITHOUT_GATEWAY">DSTACK_FORBID_SERVICES_WITHOUT_GATEWAY</code> – Forbids registering new services without a gateway if set to any value.</li>
 <li><code id="DSTACK_FORBID_DSTACK_IN_RUNS">DSTACK_FORBID_DSTACK_IN_RUNS</code> – Forbids submitting runs with <code>dstack: true</code> (dstack server access inside runs) if set to any value.</li>
 <li><code id="DSTACK_SERVER_FLEETS_PER_PROJECT_LIMIT">DSTACK_SERVER_FLEETS_PER_PROJECT_LIMIT</code> - The maximum number of fleets a project can have, including fleets that are being deleted. Creating a fleet over the limit fails. If unset, the number of fleets is not limited.</li>
+<li><code id="DSTACK_SERVER_RUN_FLEETS_LIMIT">DSTACK_SERVER_RUN_FLEETS_LIMIT</code> - The maximum number of fleets a run can specify in <code>fleets</code>. If set, runs must also specify <code>fleets</code> (or <code>instances</code>) instead of considering all project fleets. Runs submitted before it was set keep running, but updating them requires <code>fleets</code>. <code>dstack offer</code> works without <code>--fleet</code> but applies the limit to <code>--fleet</code>. If unset, <code>fleets</code> is optional and not limited.</li>
 <li><code id="DSTACK_SERVER_CODE_UPLOAD_LIMIT">DSTACK_SERVER_CODE_UPLOAD_LIMIT</code> - The repo size limit when uploading diffs or local repos, in bytes. Set to <code>0</code> to disable size limits. Defaults to <code>2MiB</code>.</li>
 <li><code id="DSTACK_SERVER_LOG_QUOTA_PER_JOB_HOUR">DSTACK_SERVER_LOG_QUOTA_PER_JOB_HOUR</code> - The maximum size of logs a job can write per hour, in bytes. If exceeded, the job fails with the <code>log_quota_exceeded</code> termination reason. Set to <code>0</code> to disable the limit. Defaults to <code>50MiB</code>.</li>
 <li><code id="DSTACK_SERVER_S3_BUCKET">DSTACK_SERVER_S3_BUCKET</code> - The bucket that repo diffs will be uploaded to if set. If unset, diffs are uploaded to the database.</li>

@@ -212,6 +212,8 @@
         
       
     
+      
+    
     
     
     
@@ -270,6 +272,16 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack</span>
                 <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/factory/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Factory</span>
+                <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
               </span>
             </a>
           
@@ -5010,7 +5022,7 @@ to configure <a href="../../../concepts/backends/">backends</a> and other <a hre
 <h6 class="reference-item" id="tenant_id"><code>tenant_id</code> - (Required) <code>str</code> The tenant ID.<a class="headerlink" href="#tenant_id" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="subscription_id"><code>subscription_id</code> - (Required) <code>str</code> The subscription ID.<a class="headerlink" href="#subscription_id" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="resource_group"><code>resource_group</code> - (Optional) <code>str</code> The resource group for resources created by <code>dstack</code>. If not specified, <code>dstack</code> will create a new resource group.<a class="headerlink" href="#resource_group" title="Permanent link">&para;</a></h6>
-<h6 class="reference-item" id="regions"><code>regions</code> - (Optional) <code>list[str]</code> The list of Azure regions (locations). Omit to use all regions.<a class="headerlink" href="#regions" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="regions"><code>regions</code> - (Optional) <code>list[str]</code> The list of Azure regions (locations). Omit to use all regions except <code>eastasia</code>.<a class="headerlink" href="#regions" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="vpc_ids"><code>vpc_ids</code> - (Optional) <code>dict</code> The mapping from configured Azure locations to network IDs. A network ID must have a format <code>networkResourceGroup/networkName</code> If not specified, <code>dstack</code> will create a new network for every configured region.<a class="headerlink" href="#vpc_ids" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="subnet_ids"><code>subnet_ids</code> - (Optional) <code>dict</code> The mapping from configured Azure locations to subnet IDs. A subnet ID must have a format <code>networkResourceGroup/networkName/subnetName</code>. Cannot be configured for the same region as <code>vpc_ids</code>.<a class="headerlink" href="#subnet_ids" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="public_ips"><code>public_ips</code> - (Optional) <code>bool</code> A flag to enable/disable public IP assigning on instances. <code>public_ips: false</code> requires <code>vpc_ids</code> or <code>subnet_ids</code> that specifies custom networks with outbound internet connectivity provided by NAT Gateway or other mechanism. Defaults to <code>true</code>.<a class="headerlink" href="#public_ips" title="Permanent link">&para;</a></h6>
@@ -5040,8 +5052,9 @@ to configure <a href="../../../concepts/backends/">backends</a> and other <a hre
 <h5 id="gcp"><code>projects[n].backends[type=gcp]</code><a class="headerlink" href="#gcp" title="Permanent link">&para;</a></h5>
 <h6 class="reference-item" id="type"><code>type</code> - (Required) <code>"gcp"</code> The type of backend. Must be <code>gcp</code>.<a class="headerlink" href="#type" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="project_id"><code>project_id</code> - (Required) <code>str</code> The project ID.<a class="headerlink" href="#project_id" title="Permanent link">&para;</a></h6>
-<h6 class="reference-item" id="regions"><code>regions</code> - (Optional) <code>list[str]</code> The list of GCP regions. Omit to use all regions.<a class="headerlink" href="#regions" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="regions"><code>regions</code> - (Optional) <code>list[str]</code> The list of GCP regions. Omit to use all regions except those without GPUs: <code>europe-southwest1</code>, <code>southamerica-west1</code>, and <code>asia-northeast2</code>.<a class="headerlink" href="#regions" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="tpu"><code>tpu</code> - (Optional) <code>bool</code> Whether TPU offers can be suggested in addition to CPU and GPU VMs (experimental). Defaults to <code>false</code>.<a class="headerlink" href="#tpu" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="experimental_instance_types"><code>experimental_instance_types</code> - (Optional) <code>list[str]</code> The list of instance type names to allow provisioning in addition to the standard supported instance families. Only works for instance types included in <code>dstack</code>'s pricing catalog (<code>gpuhunt</code>).<a class="headerlink" href="#experimental_instance_types" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="vpc_name"><code>vpc_name</code> - (Optional) <code>str</code> The name of a custom VPC. If not specified, the default VPC is used.<a class="headerlink" href="#vpc_name" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="subnetworks"><code>subnetworks</code> - (Optional) <code>dict</code> The mapping from regions to names of subnetworks in the VPC specified by <code>vpc_name</code>. <code>dstack</code> provisions instances in the specified subnetwork in mapped regions and in any usable subnetwork of the VPC in other regions. Requires <code>vpc_name</code> to be set.<a class="headerlink" href="#subnetworks" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="extra_vpcs"><code>extra_vpcs</code> - (Optional) <code>list[str]</code> The names of additional VPCs used for multi-NIC instances, such as those that support GPUDirect. Specify eight VPCs to maximize bandwidth in clusters with eight-GPU instances. Each VPC must have a subnet and a firewall rule allowing internal traffic across all subnets.<a class="headerlink" href="#extra_vpcs" title="Permanent link">&para;</a></h6>
@@ -5183,6 +5196,7 @@ to configure <a href="../../../concepts/backends/">backends</a> and other <a hre
 <h5 id="verda"><code>projects[n].backends[type=verda]</code><a class="headerlink" href="#verda" title="Permanent link">&para;</a></h5>
 <h6 class="reference-item" id="type"><code>type</code> - (Required) <code>"verda" | "datacrunch"</code> The type of backend.<a class="headerlink" href="#type" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="regions"><code>regions</code> - (Optional) <code>list[str]</code> The list of Verda regions. Omit to use all regions.<a class="headerlink" href="#regions" title="Permanent link">&para;</a></h6>
+<h6 class="reference-item" id="experimental_instance_types"><code>experimental_instance_types</code> - (Optional) <code>list[str]</code> The list of instance type names to allow provisioning in addition to the standard supported instance families. Only works for instance types included in <code>dstack</code>'s pricing catalog (<code>gpuhunt</code>).<a class="headerlink" href="#experimental_instance_types" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="_creds"><a href="#verda-creds"><code>creds</code></a> - (Required) <code>object</code> The credentials.<a class="headerlink" href="#_creds" title="Permanent link">&para;</a></h6>
 <h6 id="verda-creds"><code>projects[n].backends[type=verda].creds</code><a class="headerlink" href="#verda-creds" title="Permanent link">&para;</a></h6>
 <h6 class="reference-item" id="type"><code>type</code> - (Required) <code>"api_key"</code> The type of credentials. Must be <code>api_key</code>.<a class="headerlink" href="#type" title="Permanent link">&para;</a></h6>

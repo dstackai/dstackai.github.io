@@ -212,6 +212,8 @@
         
       
     
+      
+    
     
     
     
@@ -270,6 +272,16 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack</span>
                 <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/factory/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Factory</span>
+                <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
               </span>
             </a>
           
@@ -5548,6 +5560,10 @@ configure the backend.</p>
 </div>
 </div>
 </div>
+<p>Hyderabad (<code>ap-south-2</code>) and Jakarta (<code>ap-southeast-3</code>) are also supported. These are
+<a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html">opt-in AWS regions</a>:
+enable them in your AWS account, then add them to the backend's <code>regions</code> list.
+They are not included when <code>regions</code> is omitted.</p>
 <details class="info">
 <summary>Required permissions</summary>
 <p>The following AWS policy permissions are sufficient for <code>dstack</code> to work:</p>
@@ -6025,6 +6041,8 @@ compute.regionTargetHttpsProxies.create
 compute.regionTargetHttpsProxies.delete
 compute.regionTargetHttpsProxies.use
 </code></pre></div>
+<p>Grant <code>compute.zoneOperations.list</code> to let <code>dstack</code> detect Spot preemptions during VM startup
+and apply an <code>interruption</code> retry policy.</p>
 <p>If you plan to use TPUs, additional permissions are required:</p>
 <div class="highlight"><pre><span></span><code>tpu.nodes.create
 tpu.nodes.get

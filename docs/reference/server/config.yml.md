@@ -72,7 +72,7 @@ to configure [backends](../../concepts/backends.md) and other [server-level sett
 ###### `tenant_id` - (Required) `str` The tenant ID. { #tenant_id data-toc-label='tenant_id' class='reference-item' }
 ###### `subscription_id` - (Required) `str` The subscription ID. { #subscription_id data-toc-label='subscription_id' class='reference-item' }
 ###### `resource_group` - (Optional) `str` The resource group for resources created by `dstack`. If not specified, `dstack` will create a new resource group. { #resource_group data-toc-label='resource_group' class='reference-item' }
-###### `regions` - (Optional) `list[str]` The list of Azure regions (locations). Omit to use all regions. { #regions data-toc-label='regions' class='reference-item' }
+###### `regions` - (Optional) `list[str]` The list of Azure regions (locations). Omit to use all regions except `eastasia`. { #regions data-toc-label='regions' class='reference-item' }
 ###### `vpc_ids` - (Optional) `dict` The mapping from configured Azure locations to network IDs. A network ID must have a format `networkResourceGroup/networkName` If not specified, `dstack` will create a new network for every configured region. { #vpc_ids data-toc-label='vpc_ids' class='reference-item' }
 ###### `subnet_ids` - (Optional) `dict` The mapping from configured Azure locations to subnet IDs. A subnet ID must have a format `networkResourceGroup/networkName/subnetName`. Cannot be configured for the same region as `vpc_ids`. { #subnet_ids data-toc-label='subnet_ids' class='reference-item' }
 ###### `public_ips` - (Optional) `bool` A flag to enable/disable public IP assigning on instances. `public_ips: false` requires `vpc_ids` or `subnet_ids` that specifies custom networks with outbound internet connectivity provided by NAT Gateway or other mechanism. Defaults to `true`. { #public_ips data-toc-label='public_ips' class='reference-item' }
@@ -110,8 +110,9 @@ to configure [backends](../../concepts/backends.md) and other [server-level sett
 
 ###### `type` - (Required) `"gcp"` The type of backend. Must be `gcp`. { #type data-toc-label='type' class='reference-item' }
 ###### `project_id` - (Required) `str` The project ID. { #project_id data-toc-label='project_id' class='reference-item' }
-###### `regions` - (Optional) `list[str]` The list of GCP regions. Omit to use all regions. { #regions data-toc-label='regions' class='reference-item' }
+###### `regions` - (Optional) `list[str]` The list of GCP regions. Omit to use all regions except those without GPUs: `europe-southwest1`, `southamerica-west1`, and `asia-northeast2`. { #regions data-toc-label='regions' class='reference-item' }
 ###### `tpu` - (Optional) `bool` Whether TPU offers can be suggested in addition to CPU and GPU VMs (experimental). Defaults to `false`. { #tpu data-toc-label='tpu' class='reference-item' }
+###### `experimental_instance_types` - (Optional) `list[str]` The list of instance type names to allow provisioning in addition to the standard supported instance families. Only works for instance types included in `dstack`'s pricing catalog (`gpuhunt`). { #experimental_instance_types data-toc-label='experimental_instance_types' class='reference-item' }
 ###### `vpc_name` - (Optional) `str` The name of a custom VPC. If not specified, the default VPC is used. { #vpc_name data-toc-label='vpc_name' class='reference-item' }
 ###### `subnetworks` - (Optional) `dict` The mapping from regions to names of subnetworks in the VPC specified by `vpc_name`. `dstack` provisions instances in the specified subnetwork in mapped regions and in any usable subnetwork of the VPC in other regions. Requires `vpc_name` to be set. { #subnetworks data-toc-label='subnetworks' class='reference-item' }
 ###### `extra_vpcs` - (Optional) `list[str]` The names of additional VPCs used for multi-NIC instances, such as those that support GPUDirect. Specify eight VPCs to maximize bandwidth in clusters with eight-GPU instances. Each VPC must have a subnet and a firewall rule allowing internal traffic across all subnets. { #extra_vpcs data-toc-label='extra_vpcs' class='reference-item' }
@@ -309,6 +310,7 @@ to configure [backends](../../concepts/backends.md) and other [server-level sett
 
 ###### `type` - (Required) `"verda" | "datacrunch"` The type of backend. { #type data-toc-label='type' class='reference-item' }
 ###### `regions` - (Optional) `list[str]` The list of Verda regions. Omit to use all regions. { #regions data-toc-label='regions' class='reference-item' }
+###### `experimental_instance_types` - (Optional) `list[str]` The list of instance type names to allow provisioning in addition to the standard supported instance families. Only works for instance types included in `dstack`'s pricing catalog (`gpuhunt`). { #experimental_instance_types data-toc-label='experimental_instance_types' class='reference-item' }
 ###### [`creds`](#verda-creds) - (Required) `object` The credentials. { #_creds data-toc-label='creds' class='reference-item' }
 
 

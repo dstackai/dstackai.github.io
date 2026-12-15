@@ -217,6 +217,8 @@
         
       
     
+      
+    
     
     
     
@@ -275,6 +277,16 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack</span>
                 <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/factory/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Factory</span>
+                <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
               </span>
             </a>
           
@@ -3543,6 +3555,19 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#dstack-export-policy-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          dstack export policy set
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4869,6 +4894,19 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#dstack-export-policy-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          dstack export policy set
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5078,6 +5116,45 @@ Positional<span class="w"> </span>Arguments:
 Options:
 <span class="w">  </span>-h,<span class="w"> </span>--help<span class="w">  </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
 <span class="w">  </span>-y,<span class="w"> </span>--yes<span class="w">   </span>Don<span class="err">'</span>t<span class="w"> </span>ask<span class="w"> </span><span class="k">for</span><span class="w"> </span>confirmation
+</code></pre></div>
+
+</div>
+
+<h2 id="dstack-export-policy-set">dstack export policy set<a class="headerlink" href="#dstack-export-policy-set" title="Permanent link">&para;</a></h2>
+<p>The <code>dstack export policy set</code> command sets the prices and quotas of an exported model.</p>
+<h5 id="usage_4">Usage<a class="headerlink" href="#usage_4" title="Permanent link">&para;</a></h5>
+<div class="termy">
+
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span><span class="nb">export</span><span class="w"> </span>policy<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--help
+Usage:<span class="w"> </span>dstack<span class="w"> </span><span class="nb">export</span><span class="w"> </span>policy<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="o">[</span>-h<span class="o">]</span><span class="w"> </span>--model<span class="w"> </span>MODEL<span class="w"> </span><span class="o">[</span>--price-input<span class="w"> </span>PRICE<span class="o">]</span>
+<span class="w">                                </span><span class="o">[</span>--price-cached-input<span class="w"> </span>PRICE<span class="o">]</span>
+<span class="w">                                </span><span class="o">[</span>--price-output<span class="w"> </span>PRICE<span class="o">]</span>
+<span class="w">                                </span><span class="o">[</span>--requests-per-minute<span class="w"> </span>N<span class="o">]</span>
+<span class="w">                                </span><span class="o">[</span>--tokens-per-minute<span class="w"> </span>N<span class="o">]</span><span class="w"> </span><span class="o">[</span>--tokens-per-hour<span class="w"> </span>N<span class="o">]</span>
+<span class="w">                                </span><span class="o">[</span>--tokens-per-day<span class="w"> </span>N<span class="o">]</span>
+<span class="w">                                </span>name
+
+Positional<span class="w"> </span>Arguments:
+<span class="w">  </span>name<span class="w">                  </span>The<span class="w"> </span>name<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span><span class="nb">export</span>
+
+Options:
+<span class="w">  </span>-h,<span class="w"> </span>--help<span class="w">            </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
+<span class="w">  </span>--model<span class="w"> </span>MODEL<span class="w">         </span>The<span class="w"> </span>name<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>exported<span class="w"> </span>model
+<span class="w">  </span>--price-input<span class="w"> </span>PRICE<span class="w">   </span>The<span class="w"> </span>price<span class="w"> </span>of<span class="w"> </span>input<span class="w"> </span>tokens<span class="w"> </span>that<span class="w"> </span>are<span class="w"> </span>not<span class="w"> </span>cached,<span class="w"> </span><span class="k">in</span><span class="w"> </span>USD
+<span class="w">                        </span>per<span class="w"> </span>million<span class="w"> </span>tokens
+<span class="w">  </span>--price-cached-input<span class="w"> </span>PRICE
+<span class="w">                        </span>The<span class="w"> </span>price<span class="w"> </span>of<span class="w"> </span>cached<span class="w"> </span>input<span class="w"> </span>tokens,<span class="w"> </span><span class="k">in</span><span class="w"> </span>USD<span class="w"> </span>per<span class="w"> </span>million
+<span class="w">                        </span>tokens
+<span class="w">  </span>--price-output<span class="w"> </span>PRICE<span class="w">  </span>The<span class="w"> </span>price<span class="w"> </span>of<span class="w"> </span>output<span class="w"> </span>tokens,<span class="w"> </span><span class="k">in</span><span class="w"> </span>USD<span class="w"> </span>per<span class="w"> </span>million<span class="w"> </span>tokens
+<span class="w">  </span>--requests-per-minute<span class="w"> </span>N
+<span class="w">                        </span>The<span class="w"> </span>quota<span class="w"> </span>of<span class="w"> </span>requests<span class="w"> </span>per<span class="w"> </span>minute,<span class="w"> </span>per<span class="w"> </span>importer<span class="w"> </span>project
+<span class="w">  </span>--tokens-per-minute<span class="w"> </span>N
+<span class="w">                        </span>The<span class="w"> </span>quota<span class="w"> </span>of<span class="w"> </span>input<span class="w"> </span>and<span class="w"> </span>output<span class="w"> </span>tokens<span class="w"> </span>per<span class="w"> </span>minute,<span class="w"> </span>per
+<span class="w">                        </span>importer<span class="w"> </span>project
+<span class="w">  </span>--tokens-per-hour<span class="w"> </span>N<span class="w">   </span>The<span class="w"> </span>quota<span class="w"> </span>of<span class="w"> </span>input<span class="w"> </span>and<span class="w"> </span>output<span class="w"> </span>tokens<span class="w"> </span>per<span class="w"> </span>clock<span class="w"> </span>hour,
+<span class="w">                        </span>per<span class="w"> </span>importer<span class="w"> </span>project
+<span class="w">  </span>--tokens-per-day<span class="w"> </span>N<span class="w">    </span>The<span class="w"> </span>quota<span class="w"> </span>of<span class="w"> </span>input<span class="w"> </span>and<span class="w"> </span>output<span class="w"> </span>tokens<span class="w"> </span>per<span class="w"> </span>UTC<span class="w"> </span>day,<span class="w"> </span>per
+<span class="w">                        </span>importer<span class="w"> </span>project
 </code></pre></div>
 
 </div>

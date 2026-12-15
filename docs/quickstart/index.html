@@ -212,6 +212,8 @@
         
       
     
+      
+    
     
     
     
@@ -270,6 +272,16 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack</span>
                 <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/factory/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Factory</span>
+                <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
               </span>
             </a>
           
@@ -4973,9 +4985,9 @@ Create<span class="w"> </span>the<span class="w"> </span>fleet?<span class="w"> 
 </div>
 <div class="tabbed-block">
 <p>If you have a group of on-prem servers accessible via SSH, you can create an SSH fleet as follows:</p>
-<p><div editor-title="fleets.dstack.yml"> </p>
+<div editor-title="fleet.dstack.yml">
 <div class="highlight"><pre><span></span><code><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fleet</span>
-<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-fleet</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 
 <span class="nt">ssh_config</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">user</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu</span>
@@ -4992,9 +5004,9 @@ Create<span class="w"> </span>the<span class="w"> </span>fleet?<span class="w"> 
 Provisioning...
 ---&gt;<span class="w"> </span><span class="m">100</span>%
 
-<span class="w">  </span>FLEET<span class="w">     </span>INSTANCE<span class="w">  </span>GPU<span class="w">             </span>PRICE<span class="w">  </span>STATUS<span class="w">  </span>CREATED<span class="w"> </span>
-<span class="w">  </span>my-fleet<span class="w">  </span><span class="m">0</span><span class="w">         </span>L4:24GB<span class="w"> </span><span class="o">(</span>spot<span class="o">)</span><span class="w">  </span><span class="nv">$0</span><span class="w">     </span>idle<span class="w">    </span><span class="m">3</span><span class="w"> </span>mins<span class="w"> </span>ago<span class="w">      </span>
-<span class="w">            </span><span class="m">1</span><span class="w">         </span>L4:24GB<span class="w"> </span><span class="o">(</span>spot<span class="o">)</span><span class="w">  </span><span class="nv">$0</span><span class="w">     </span>idle<span class="w">    </span><span class="m">3</span><span class="w"> </span>mins<span class="w"> </span>ago<span class="w">    </span>
+<span class="w">  </span>FLEET<span class="w">     </span>INSTANCE<span class="w">  </span>GPU<span class="w">             </span>PRICE<span class="w">  </span>STATUS<span class="w">  </span>CREATED
+<span class="w">  </span>default<span class="w">   </span><span class="m">0</span><span class="w">         </span>L4:24GB<span class="w"> </span><span class="o">(</span>spot<span class="o">)</span><span class="w">  </span><span class="nv">$0</span><span class="w">     </span>idle<span class="w">    </span><span class="m">3</span><span class="w"> </span>mins<span class="w"> </span>ago
+<span class="w">            </span><span class="m">1</span><span class="w">         </span>L4:24GB<span class="w"> </span><span class="o">(</span>spot<span class="o">)</span><span class="w">  </span><span class="nv">$0</span><span class="w">     </span>idle<span class="w">    </span><span class="m">3</span><span class="w"> </span>mins<span class="w"> </span>ago
 </code></pre></div>
 </div>
 <blockquote>
@@ -5014,6 +5026,7 @@ Provisioning...
 <p><div editor-title=".dstack.yml"> </p>
 <div class="highlight"><pre><span></span><code><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dev-environment</span>
 <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vscode</span>
+<span class="nt">fleets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">default</span><span class="p p-Indicator">]</span>
 
 <span class="c1"># If `image` is not specified, dstack uses its default image</span>
 <span class="nt">python</span><span class="p">:</span><span class="w"> </span><span class="s">"3.11"</span>
@@ -5026,6 +5039,13 @@ Provisioning...
 <span class="c1">#  gpu: 24GB</span>
 </code></pre></div>
 </div>
+<blockquote>
+<p>When submitting a run, specify fleets explicitly using <a href="../concepts/dev-environments/#fleets"><code>fleets</code></a>
+in the configuration or <code>--fleet</code> in <code>dstack apply</code>. Use <code>--fleet</code> when you don't want to hardcode
+fleet names in the configuration. Include only fleets you are considering
+for the run. Listing all fleets, fleets unlikely to be used, or fleets with overlapping
+configurations is not recommended.</p>
+</blockquote>
 <p>Apply the configuration via <code>dstack apply</code>:</p>
 <div class="termy">
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>.dstack.yml
@@ -5052,6 +5072,7 @@ To<span class="w"> </span>open<span class="w"> </span><span class="k">in</span><
 <p><div editor-title="task.dstack.yml"> </p>
 <div class="highlight"><pre><span></span><code><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">task</span>
 <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">streamlit</span>
+<span class="nt">fleets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">default</span><span class="p p-Indicator">]</span>
 
 <span class="c1"># If `image` is not specified, dstack uses its default image</span>
 <span class="nt">python</span><span class="p">:</span><span class="w"> </span><span class="s">"3.11"</span>
@@ -5070,6 +5091,13 @@ To<span class="w"> </span>open<span class="w"> </span><span class="k">in</span><
 <span class="c1">#  gpu: 24GB</span>
 </code></pre></div>
 </div>
+<blockquote>
+<p>When submitting a run, specify fleets explicitly using <a href="../concepts/tasks/#fleets"><code>fleets</code></a>
+in the configuration or <code>--fleet</code> in <code>dstack apply</code>. Use <code>--fleet</code> when you don't want to hardcode
+fleet names in the configuration. Include only fleets you are considering
+for the run. Listing all fleets, fleets unlikely to be used, or fleets with overlapping
+configurations is not recommended.</p>
+</blockquote>
 <p>By default, tasks run on a single instance. To run a multi-node task, specify
 <a href="../concepts/tasks/#nodes"><code>nodes</code></a> or define multiple <a href="../concepts/tasks/#node-groups">node groups</a>, and <code>dstack</code> will run it on a cluster.</p>
 <p>Run the configuration via <code>dstack apply</code>:</p>
@@ -5099,6 +5127,7 @@ Provisioning<span class="w"> </span><span class="sb">`</span>streamlit<span clas
 <p><div editor-title="service.dstack.yml"> </p>
 <div class="highlight"><pre><span></span><code><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service</span>
 <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">qwen36-service</span>
+<span class="nt">fleets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">default</span><span class="p p-Indicator">]</span>
 
 <span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lmsysorg/sglang:v0.5.10.post1</span>
 
@@ -5120,6 +5149,13 @@ Provisioning<span class="w"> </span><span class="sb">`</span>streamlit<span clas
 <span class="w">  </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H100</span>
 </code></pre></div>
 </div>
+<blockquote>
+<p>When submitting a run, specify fleets explicitly using <a href="../concepts/services/#fleets"><code>fleets</code></a>
+in the configuration or <code>--fleet</code> in <code>dstack apply</code>. Use <code>--fleet</code> when you don't want to hardcode
+fleet names in the configuration. Include only fleets you are considering
+for the run. Listing all fleets, fleets unlikely to be used, or fleets with overlapping
+configurations is not recommended.</p>
+</blockquote>
 <p>By default, a service runs a single replica. To run multiple replicas, specify
 <a href="../concepts/services/#replicas"><code>replicas</code></a> or define multiple <a href="../concepts/services/#replica-groups">replica groups</a>, and <code>dstack</code> will run them behind a single endpoint.</p>
 <p>Run the configuration via <code>dstack apply</code>:</p>

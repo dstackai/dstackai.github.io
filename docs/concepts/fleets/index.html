@@ -212,6 +212,8 @@
         
       
     
+      
+    
     
     
     
@@ -270,6 +272,16 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack</span>
                 <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/factory/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Factory</span>
+                <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
               </span>
             </a>
           
@@ -5341,6 +5353,11 @@
 <span class="w">  </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0..8</span>
 </code></pre></div>
 </div>
+<blockquote>
+<p>To explore matching offers from configured backends before creating the fleet, use
+<a href="../../reference/cli/dstack/offer/"><code>dstack offer</code></a> without <code>--fleet</code>.
+Use <code>--gpu</code>, <code>--backend</code>, and <a href="../../reference/cli/dstack/offer/#usage">other arguments</a> to filter offers.</p>
+</blockquote>
 <p>Pass the fleet configuration to <code>dstack apply</code>:</p>
 <div class="termy">
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>fleet.dstack.yml
@@ -5788,7 +5805,7 @@ To terminate and delete specific instances from a fleet, pass <code>-i INSTANCE_
 
 </div>
 
-<p>Use <code>--group-by gpu,backend</code> to aggregate offers.</p>
+<p>Repeat <code>--fleet</code> to include multiple fleets. Use <code>--group-by gpu,backend</code> to aggregate offers.</p>
 <div class="admonition info">
 <p class="admonition-title">What's next?</p>
 <ol>

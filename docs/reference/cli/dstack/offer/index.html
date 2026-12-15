@@ -217,6 +217,8 @@
         
       
     
+      
+    
     
     
     
@@ -275,6 +277,16 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack</span>
                 <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/factory/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Factory</span>
+                <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
               </span>
             </a>
           
@@ -5038,7 +5050,7 @@
 
 
 <h1 id="dstack-offer">dstack offer<a class="headerlink" href="#dstack-offer" title="Permanent link">&para;</a></h1>
-<p>Displays available offers (hardware configurations) from configured backends or from fleets you’ve already provisioned. Supports filtering and grouping.</p>
+<p>Displays available offers (hardware configurations) from configured backends or through selected fleets. Supports filtering and grouping.</p>
 <p>The output shows backend, region, instance type, resources, spot availability, and pricing.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <p>This command accepts most of the same arguments as <a href="../apply/"><code>dstack apply</code></a>.</p>
@@ -5120,10 +5132,14 @@ Retry<span class="w"> </span>Policy:
 </div>
 
 <h2 id="fleet-offers">Fleet offers<a class="headerlink" href="#fleet-offers" title="Permanent link">&para;</a></h2>
-<p>By default, <code>dstack offer</code> ignores fleet configurations and shows all available offers that match the request.</p>
-<p>Use <code>--fleet</code> to inspect offers available through specific fleets. With one <code>--fleet</code>,
-<code>dstack offer</code> shows offers available through that fleet. With multiple <code>--fleet</code>, it
-combines offers available through the selected fleets.</p>
+<p>Use <code>dstack offer</code> in two main cases:</p>
+<ul>
+<li><strong>Exploring offers before creating a backend fleet:</strong> omit <code>--fleet</code> to explore matching offers from
+  configured backends and help decide how to configure the fleet.</li>
+<li><strong>Inspecting offers in existing fleets:</strong> pass <code>--fleet</code> to inspect offers available through specific
+  fleets, for example when deciding which fleets to use for a run.</li>
+</ul>
+<p>Repeat <code>--fleet</code> to combine offers from several fleets.</p>
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>offer<span class="w"> </span>--gpu<span class="w"> </span>H100<span class="w"> </span>--fleet<span class="w"> </span>my-fleet
@@ -5134,6 +5150,7 @@ combines offers available through the selected fleets.</p>
 <p>The same fleet filtering applies to <code>--group-by</code> output, e.g. <code>--group-by gpu,backend</code>
 or <code>--group-by gpu,backend,region</code>.</p>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
+<p>The examples below explore backend offers. Add <code>--fleet NAME</code> to inspect offers available through a fleet.</p>
 <h3 id="list-gpu-offers">Filtering offers<a class="headerlink" href="#list-gpu-offers" title="Permanent link">&para;</a></h3>
 <p>The <code>--gpu</code> flag accepts the same specification format as the <code>gpu</code> property in <a href="../../../../concepts/dev-environments/"><code>dev environment</code></a>, <a href="../../../../concepts/tasks/"><code>task</code></a>, 
 <a href="../../../../concepts/services/"><code>service</code></a>, and <a href="../../../../concepts/fleets/"><code>fleet</code></a> configurations.</p>

@@ -217,6 +217,8 @@
         
       
     
+      
+    
     
     
     
@@ -275,6 +277,16 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack</span>
                 <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/factory/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Factory</span>
+                <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
               </span>
             </a>
           
@@ -5403,8 +5415,11 @@ To help them use the CLI and edit configuration files, install <a href="../../in
 </div>
 
 <h2 id="fleets">Fleets<a class="headerlink" href="#fleets" title="Permanent link">&para;</a></h2>
-<p>By default, <code>dstack</code> picks a suitable fleet for the run. To use a specific fleet, pass <code>--fleet</code> to <code>dstack apply</code>,
-or set <a href="../../reference/dstack.yml/dev-environment/#_fleets"><code>fleets</code></a> in the run configuration.</p>
+<p>When submitting a run, specify fleets explicitly using <a href="../../reference/dstack.yml/dev-environment/#_fleets"><code>fleets</code></a>
+in the configuration or <code>--fleet</code> in <code>dstack apply</code>. Include only fleets you are considering
+for the run. Listing all fleets, fleets unlikely to be used, or fleets with overlapping
+configurations is not recommended.</p>
+<p>Use <code>--fleet</code> when you don't want to hardcode fleet names in the configuration:</p>
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>.dstack.yml<span class="w"> </span>--fleet<span class="w"> </span>my-fleet
@@ -5412,6 +5427,7 @@ or set <a href="../../reference/dstack.yml/dev-environment/#_fleets"><code>fleet
 
 </div>
 
+<p>Repeat <code>--fleet</code> to specify more than one fleet.</p>
 <blockquote>
 <p>To see the offers available through a fleet, use <code>dstack offer --fleet my-fleet</code>.</p>
 </blockquote>
@@ -5830,8 +5846,8 @@ allows specifying not only memory size but also GPU vendor, names, their memory,
 Support for multiple hosts is coming soon.</p>
 </details>
 <h2 id="offers">Offers<a class="headerlink" href="#offers" title="Permanent link">&para;</a></h2>
-<p>If you're not sure which offers (hardware configurations) are available with the configured backends, use the
-<a href="../../reference/cli/dstack/offer/#list-gpu-offers"><code>dstack offer</code></a> command.</p>
+<p>Before creating a backend fleet, use <a href="../../reference/cli/dstack/offer/#list-gpu-offers"><code>dstack offer</code></a>
+without <code>--fleet</code> to explore matching offers (hardware configurations) from configured backends:</p>
 <div class="termy">
 
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>offer<span class="w"> </span>--gpu<span class="w"> </span>H100<span class="w"> </span>--max-offers<span class="w"> </span><span class="m">10</span>
@@ -5855,11 +5871,19 @@ Getting<span class="w"> </span>offers...
 
 </div>
 
-<p>By default, <code>dstack offer</code> ignores fleet configurations and shows all available offers that match the request.
-To inspect offers available through a specific fleet, pass <code>--fleet NAME</code>.</p>
+<p>To inspect offers available through existing fleets, pass <code>--fleet</code>:</p>
+<div class="termy">
+
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>offer<span class="w"> </span>--gpu<span class="w"> </span>H100<span class="w"> </span>--fleet<span class="w"> </span>my-fleet
+</code></pre></div>
+
+</div>
+
+<p>Repeat <code>--fleet</code> to include multiple fleets.</p>
 <details class="info">
 <summary>Grouping offers</summary>
-<p>Use <code>--group-by</code> to aggregate offers. Accepted values: <code>gpu</code>, <code>backend</code>, <code>region</code>, and <code>count</code>.</p>
+<p>Use <code>--group-by</code> to aggregate offers. Accepted values: <code>gpu</code>, <code>backend</code>, <code>region</code>, and <code>count</code>.
+Add <code>--fleet NAME</code> to group offers available through a selected fleet.</p>
 <div class="termy">
 <div class="highlight"><pre><span></span><code>dstack<span class="w"> </span>offer<span class="w"> </span>--gpu<span class="w"> </span>b200<span class="w"> </span>--group-by<span class="w"> </span>gpu,backend,region
 Project<span class="w">      </span>main

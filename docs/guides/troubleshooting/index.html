@@ -212,6 +212,8 @@
         
       
     
+      
+    
     
     
     
@@ -270,6 +272,16 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack</span>
                 <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/factory/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Factory</span>
+                <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
               </span>
             </a>
           
@@ -5223,13 +5235,12 @@ and <a href="https://github.com/dstackai/dstack/issues/1551">this</a>.</p>
 <p>If you run <code>dstack apply</code> and don't see any instance offers, it means that
 <code>dstack</code> could not find instances that match the requirements in your configuration.
 Below are some of the reasons why this might happen.</p>
-<p>Feel free to use <code>dstack offer</code> to inspect available offers:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># All matching offers, ignoring fleet configurations</span>
-$<span class="w"> </span>dstack<span class="w"> </span>offer<span class="w"> </span>--gpu<span class="w"> </span>H100
-
-<span class="c1"># Offers available through a specific fleet</span>
-$<span class="w"> </span>dstack<span class="w"> </span>offer<span class="w"> </span>--gpu<span class="w"> </span>H100<span class="w"> </span>--fleet<span class="w"> </span>my-fleet
+<p>Use <code>dstack offer</code> with <code>--fleet</code> to inspect offers available through the fleets
+selected for the run, using the run's resource filters. Repeat <code>--fleet</code> for multiple fleets:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>offer<span class="w"> </span>--gpu<span class="w"> </span>H100<span class="w"> </span>--fleet<span class="w"> </span>my-fleet
 </code></pre></div>
+<p>If you are considering creating a new backend fleet, omit <code>--fleet</code> to explore
+matching offers from configured backends, without restricting them to existing fleet configurations.</p>
 <h4 id="cause-1-no-backends">Cause 1: No backends<a class="headerlink" href="#cause-1-no-backends" title="Permanent link">&para;</a></h4>
 <p>If you are not using <a href="../../concepts/fleets/#ssh-fleets">SSH fleets</a>, make sure you have configured at least one <a href="../../concepts/backends/">backends</a>.</p>
 <p>If you have configured a backend but still cannot use it, check the output of <code>dstack server</code> for backend configuration errors.</p>

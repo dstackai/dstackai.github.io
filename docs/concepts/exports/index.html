@@ -217,6 +217,8 @@
         
       
     
+      
+    
     
     
     
@@ -275,6 +277,16 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack</span>
                 <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/factory/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Factory</span>
+                <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
               </span>
             </a>
           
@@ -5145,7 +5157,7 @@ for running tasks, dev environments, and services. Imported fleets and gateways 
 <ul>
 <li><a href="../backends/#container-based">Container-based</a> backends of the exporter project cannot be used for fleet importers' runs.</li>
 <li>Runs that mount <a href="../volumes/#network-volumes">network volumes</a> cannot use imported backend fleets.</li>
-<li>Models cannot be added to <a href="#global-exports">global exports</a>.</li>
+<li>Global status cannot be removed from a <a href="#global-exports">global export</a> that has models.</li>
 <li>Importer projects can access an exported model only if its service uses the <code>openai</code> model format (the default) and a <a href="../gateways/">gateway</a> whose <code>domain</code> doesn't include <code>${{ run.project_name }}</code>.</li>
 <li>If the importer project runs a model with the same name on the same gateway, the project's own model is used.</li>
 </ul>
@@ -5235,7 +5247,7 @@ Export<span class="w"> </span>my-export<span class="w"> </span>deleted
 
 </div>
 
-<p>Only promoting an export to global requires the global admin role. Regular project admins can add or remove resources, remove global status, or delete the export.</p>
+<p>Only promoting an export to global requires the global admin role. Regular project admins can add or remove resources, remove global status, or delete the export. Global status cannot be removed from an export while it exports models.</p>
 <h3 id="export-models">Export models<a class="headerlink" href="#export-models" title="Permanent link">&para;</a></h3>
 <p>To export a <a href="../services/#model">model</a>, pass the name set in the service's <code>model</code> property with <code>--model</code>:</p>
 <div class="termy">
@@ -5248,6 +5260,26 @@ Export<span class="w"> </span>my-export<span class="w"> </span>deleted
 </div>
 
 <p>Models are exported by name, so an export stays in place when the model's service is stopped, replaced, or not started yet.</p>
+<p>To bill importer projects per token and limit their requests and tokens, set the model's prices and quotas with <code>dstack export policy set</code>. Until then, the model is free and has no quotas, so to offer a model to all projects, set them before making the export <a href="#global-exports">global</a>:</p>
+<div class="termy">
+
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span><span class="nb">export</span><span class="w"> </span>create<span class="w"> </span>public-models<span class="w"> </span>--model<span class="w"> </span>Qwen/Qwen3.8-27B-FP8
+<span class="w"> </span>NAME<span class="w">           </span>FLEETS<span class="w">  </span>GATEWAYS<span class="w">  </span>MODELS<span class="w">                </span>IMPORTERS
+<span class="w"> </span>public-models<span class="w">  </span>-<span class="w">       </span>-<span class="w">         </span>Qwen/Qwen3.8-27B-FP8<span class="w">  </span>-
+
+$<span class="w"> </span>dstack<span class="w"> </span><span class="nb">export</span><span class="w"> </span>policy<span class="w"> </span><span class="nb">set</span><span class="w"> </span>public-models<span class="w"> </span>--model<span class="w"> </span>Qwen/Qwen3.8-27B-FP8<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--price-input<span class="w"> </span><span class="m">0</span>.15<span class="w"> </span>--price-cached-input<span class="w"> </span><span class="m">0</span>.03<span class="w"> </span>--price-output<span class="w"> </span><span class="m">0</span>.45<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--requests-per-minute<span class="w"> </span><span class="m">600</span>
+<span class="w"> </span>EXPORT<span class="w">         </span>MODEL<span class="w">                 </span>PRICES<span class="w">            </span>QUOTAS
+<span class="w"> </span>public-models<span class="w">  </span>Qwen/Qwen3.8-27B-FP8<span class="w">  </span><span class="m">0</span>.15,<span class="w"> </span><span class="m">0</span>.03,<span class="w"> </span><span class="m">0</span>.45<span class="w">  </span><span class="m">600</span><span class="w"> </span>req/min
+
+$<span class="w"> </span>dstack<span class="w"> </span><span class="nb">export</span><span class="w"> </span>update<span class="w"> </span>public-models<span class="w"> </span>--set-global
+<span class="w"> </span>NAME<span class="w">           </span>FLEETS<span class="w">  </span>GATEWAYS<span class="w">  </span>MODELS<span class="w">                </span>IMPORTERS
+<span class="w"> </span>public-models<span class="w">  </span>-<span class="w">       </span>-<span class="w">         </span>Qwen/Qwen3.8-27B-FP8<span class="w">  </span>*
+</code></pre></div>
+
+</div>
+
 <h2 id="access-imported-resources">Access imported resources<a class="headerlink" href="#access-imported-resources" title="Permanent link">&para;</a></h2>
 <p>From the importer project's perspective, use <code>dstack import list</code> (or simply <code>dstack import</code>) to list all imports in the project — i.e., all exports from other projects that this project has been granted access to:</p>
 <div class="termy">

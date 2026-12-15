@@ -212,6 +212,8 @@
         
       
     
+      
+    
     
     
     
@@ -270,6 +272,16 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack</span>
                 <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/factory/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Factory</span>
+                <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
               </span>
             </a>
           
@@ -5263,16 +5275,19 @@ list existing fleets, their configurations, and instances (if any):</p>
 <details class="info">
 <summary>Offers</summary>
 <p>Offers are available instance configurations that match resource
-requirements.</p>
+requirements. Before creating a backend fleet, use
+<a href="../../reference/cli/dstack/offer/"><code>dstack offer</code></a> without <code>--fleet</code> to
+explore matching offers from configured backends:</p>
 <div class="termy">
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>offer<span class="w"> </span>--gpu<span class="w"> </span>H100<span class="w"> </span>--max-offers<span class="w"> </span><span class="m">10</span>
 </code></pre></div>
 </div>
-<p>If no fleet is specified,
-<a href="../../reference/cli/dstack/offer/"><code>dstack offer</code></a> shows offers from all
-configured backends.</p>
-<p>Use <code>--fleet NAME</code> to restrict offers to a fleet. Listing offers does not
-create capacity.</p>
+<p>To inspect offers available through existing fleets, pass <code>--fleet</code>:</p>
+<div class="termy">
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>offer<span class="w"> </span>--gpu<span class="w"> </span>H100<span class="w"> </span>--fleet<span class="w"> </span>my-fleet
+</code></pre></div>
+</div>
+<p>Repeat <code>--fleet</code> to include multiple fleets.</p>
 </details>
 <p>Define a fleet configuration in a YAML file. The filename must end with
 <code>.dstack.yml</code>, for example <code>fleet.dstack.yml</code>:</p>
@@ -5309,6 +5324,7 @@ configuration. The example below submits a task.</p>
 
 <div class="highlight"><pre><span></span><code><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">task</span>
 <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hello</span>
+<span class="nt">fleets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">default</span><span class="p p-Indicator">]</span>
 
 <span class="nt">commands</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">echo hello world</span>
@@ -5316,6 +5332,13 @@ configuration. The example below submits a task.</p>
 
 </div>
 
+<blockquote>
+<p>When submitting a run, specify fleets explicitly using <a href="../../concepts/tasks/#fleets"><code>fleets</code></a>
+in the configuration or <code>--fleet</code> in <code>dstack apply</code>. Use <code>--fleet</code> when you don't want to hardcode
+fleet names in the configuration. Include only fleets you are considering
+for the run. Listing all fleets, fleets unlikely to be used, or fleets with overlapping
+configurations is not recommended.</p>
+</blockquote>
 <p>Submit the run:</p>
 <div class="termy">
 
@@ -5450,8 +5473,8 @@ configurations, and instances (if any):</p>
 <details class="info">
 <summary>Offers</summary>
 <p>To check available offers via the HTTP API, call
-<a href="../../reference/http/runs/"><code>/runs/get_plan</code></a> with the same lightweight
-task specification used by <code>dstack offer</code>:</p>
+<a href="../../reference/http/runs/"><code>/runs/get_plan</code></a> with <code>for_offers_only: true</code>
+and the same lightweight task specification used by <code>dstack offer</code>:</p>
 <div class="termy">
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>curl<span class="w"> </span><span class="s2">"&amp;lt;server URL&amp;gt;/api/project/&amp;lt;project name&amp;gt;/runs/get_plan"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
@@ -5469,13 +5492,14 @@ task specification used by <code>dstack offer</code>:</p>
 <span class="s1">          }</span>
 <span class="s1">        }</span>
 <span class="s1">      },</span>
-<span class="s1">      "max_offers": 5</span>
+<span class="s1">      "max_offers": 5,</span>
+<span class="s1">      "for_offers_only": true</span>
 <span class="s1">    }'</span>
 </code></pre></div>
 </div>
-<p>If <code>fleets</code> is not set in the run configuration, offers are returned from
-all configured backends. Use <code>"fleets": ["default"]</code> to restrict offers to
-a fleet.</p>
+<p>Before creating a backend fleet, omit <code>fleets</code> to explore matching offers from
+configured backends. To inspect offers available through existing fleets,
+set <code>fleets</code> in <code>configuration</code> (e.g. <code>"fleets": ["default"]</code>).</p>
 <p>To group offers by GPU and other fields, use the
 <a href="../../reference/http/gpus/">gpus</a> API.</p>
 </details>
@@ -5548,6 +5572,7 @@ and <a href="../../concepts/services/">services</a>. The example below submits a
 <span class="s1">          "run_name": "hello-api",</span>
 <span class="s1">          "configuration": {</span>
 <span class="s1">            "type": "task",</span>
+<span class="s1">            "fleets": ["cpu-fleet"],</span>
 <span class="s1">            "commands": ["echo hello world"]</span>
 <span class="s1">          }</span>
 <span class="s1">        }</span>

@@ -212,6 +212,8 @@
         
       
     
+      
+    
     
     
     
@@ -270,6 +272,16 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack</span>
                 <span class="gs-opt__desc">A unified orchestration interface across GPU clouds, Kubernetes, VMs, and bare-metal.</span>
+              </span>
+            </a>
+          
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/factory/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Factory</span>
+                <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
               </span>
             </a>
           
@@ -1216,6 +1228,19 @@
       
         <span class="md-typeset">
           <code>dstack</code> inside <code>dstack</code>
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fleets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          Fleets
         </span>
       
     </span>
@@ -5195,6 +5220,19 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#fleets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <span class="md-typeset">
+          Fleets
+        </span>
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#instances" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5340,6 +5378,7 @@ The filename must end with <code>.dstack.yml</code> (e.g. <code>.dstack.yml</cod
 <div class="highlight"><pre><span></span><code><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dev-environment</span>
 <span class="c1"># The name is optional, if not specified, generated randomly</span>
 <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vscode</span>
+<span class="nt">fleets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">my-fleet</span><span class="p p-Indicator">]</span>
 
 <span class="nt">python</span><span class="p">:</span><span class="w"> </span><span class="s">"3.11"</span>
 <span class="c1"># Uncomment to use a custom Docker image</span>
@@ -5357,6 +5396,10 @@ The filename must end with <code>.dstack.yml</code> (e.g. <code>.dstack.yml</cod
 
 </div>
 
+<blockquote>
+<p>Explicitly specify the fleets to consider for the run, either with <code>fleets</code> in the configuration
+or <code>--fleet</code> in <code>dstack apply</code> (see <a href="#fleets">Fleets</a>).</p>
+</blockquote>
 <p>To run a dev environment, pass the configuration to <a href="../../reference/cli/dstack/apply/"><code>dstack apply</code></a>:</p>
 <div class="termy">
 
@@ -5483,8 +5526,8 @@ Since the default <code>dstack</code> image only supports <code>x86</code>, requ
 <code>shm_size</code>, e.g. set it to <code>16GB</code>.</p>
 </details>
 <blockquote>
-<p>If you’re unsure which offers (hardware configurations) are available from the configured backends, use the
-<a href="../../reference/cli/dstack/offer/#list-gpu-offers"><code>dstack offer</code></a> command to list them.</p>
+<p>To inspect offers (hardware configurations) available through the fleets you are considering for the run,
+use <a href="../../reference/cli/dstack/offer/#fleet-offers"><code>dstack offer</code></a> with <code>--fleet NAME</code> (repeatable).</p>
 </blockquote>
 <h3 id="docker">Docker<a class="headerlink" href="#docker" title="Permanent link">&para;</a></h3>
 <h4 id="default-image">Default image<a class="headerlink" href="#default-image" title="Permanent link">&para;</a></h4>
@@ -5939,6 +5982,27 @@ explicitly.</p>
 <blockquote>
 <p>Besides inspecting runs, you can submit new runs with <code>dstack apply</code> and attach to them with <code>dstack attach</code>.</p>
 </blockquote>
+<h3 id="fleets">Fleets<a class="headerlink" href="#fleets" title="Permanent link">&para;</a></h3>
+<p>When submitting a run, specify fleets explicitly using <a href="../../reference/dstack.yml/dev-environment/#_fleets"><code>fleets</code></a>
+in the configuration or <code>--fleet</code> in <code>dstack apply</code>. Include only fleets you are considering
+for the run. Listing all fleets, fleets unlikely to be used, or fleets with overlapping
+configurations is not recommended.</p>
+<div editor-title=".dstack.yml">
+
+<div class="highlight"><pre><span></span><code><span class="nt">fleets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">my-fleet</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+
+</div>
+
+<p>Use <code>--fleet</code> when you don't want to hardcode fleet names in the configuration:</p>
+<div class="termy">
+
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>dstack<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>.dstack.yml<span class="w"> </span>--fleet<span class="w"> </span>my-fleet
+</code></pre></div>
+
+</div>
+
+<p>Repeat <code>--fleet</code> to specify more than one fleet.</p>
 <h3 id="instances">Instances<a class="headerlink" href="#instances" title="Permanent link">&para;</a></h3>
 <p>Use <code>instances</code> to restrict a run to particular existing fleet instances. You can specify
 instance names, hostnames or IP addresses, or a fleet name with an instance number.
