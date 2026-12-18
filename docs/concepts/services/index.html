@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/dstack-fav-32.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -77,7 +77,7 @@
     
       <link rel="stylesheet" href="/assets/stylesheets/cloudscape-docs.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -86,7 +86,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JX21114P7B"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-JX21114P7B",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JX21114P7B",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JX21114P7B"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-JX21114P7B",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JX21114P7B",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5925,6 +5925,26 @@ pass its URL when launching the router:</p>
 <span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8000</span>
 </code></pre></div>
 </details>
+<details class="info">
+<summary>SMG workers</summary>
+<p>With the SMG router, <code>dstack</code> registers replicas of the other groups with every router replica as workers, and unregisters them once they stop.
+A worker replica is ready only once every router replica routes requests to it, so a <a href="#rolling-deployment">rolling deployment</a> stops an old worker only after the router routes requests to its replacement.</p>
+<p>If some groups don't run workers, for example a cache, set <code>worker: true</code> on the groups that do. <code>dstack</code> then registers only these groups:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">groups</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">router</span>
+<span class="w">    </span><span class="nt">router</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smg</span>
+<span class="w">    </span><span class="c1"># ...</span>
+
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">worker</span>
+<span class="w">    </span><span class="nt">worker</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="c1"># ...</span>
+
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cache</span>
+<span class="w">    </span><span class="c1"># ...</span>
+</code></pre></div>
+<p>A rolling deployment cannot change whether an existing group is a worker. Note that setting <code>worker</code> on any group, including a new one, makes the groups that don't set it non-workers.</p>
+</details>
 <p><a href="../../reference/dstack.yml/service/#groups"><code>groups</code></a> and top-level <a href="../../reference/dstack.yml/service/#replicas"><code>replicas</code></a> are mutually exclusive. If <code>groups</code> is set, top-level <code>resources</code> is ignored. Set <code>resources</code> in each group.</p>
 <blockquote>
 <p>Properties such as <code>regions</code>, <code>port</code>, <code>env</code> and some other cannot be configured per replica group. This support is coming soon.</p>
@@ -7153,7 +7173,7 @@ Update<span class="w"> </span>the<span class="w"> </span>run?<span class="w"> </
 
 </div>
 
-<p>If approved, <code>dstack</code> gradually updates the service replicas. To update a replica, <code>dstack</code> starts a new replica, waits for it to become <code>running</code> and for all of its <a href="#probes">probes</a> to pass, then terminates the old replica. This process is repeated for each replica, one at a time.</p>
+<p>If approved, <code>dstack</code> gradually updates the service replicas. To update a replica, <code>dstack</code> starts a new replica, waits for it to become <code>running</code> and for all of its <a href="#probes">probes</a> to pass, then terminates the old replica. For a worker behind an <a href="#router">SMG router</a>, <code>dstack</code> also waits until every router replica routes requests to the new replica. This process is repeated for each replica, one at a time.</p>
 <p>You can track the progress of rolling deployment in both <code>dstack apply</code> and <code>dstack ps</code>.
 Older replicas have lower <code>deployment</code> numbers; newer ones have higher.</p>
 <!--
