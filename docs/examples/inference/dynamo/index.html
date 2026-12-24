@@ -219,6 +219,8 @@
     
       
     
+      
+    
     
     
     
@@ -287,6 +289,18 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack Factory</span>
                 <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
+              </span>
+            </a>
+          
+            
+              <div class="gs-rail__group">Hosted by us</div>
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/sky/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Sky</span>
+                <span class="gs-opt__desc">Unified access to GPU clouds. Better prices and one billing.</span>
               </span>
             </a>
           
@@ -5001,7 +5015,7 @@ Dynamo with PD disaggregation and vLLM workers.</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frontend</span>
 <span class="w">    </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">    </span><span class="c1"># The vLLM image provides vLLM's GLM tool call and reasoning parsers</span>
-<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.6.2</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.8.0</span>
 <span class="w">    </span><span class="nt">commands</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">export ETCD_ENDPOINTS=http://${{ groups[0].replicas[0].IP_ADDRESS }}:2379</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">|</span>
@@ -5023,7 +5037,7 @@ Dynamo with PD disaggregation and vLLM workers.</p>
 <span class="w">    </span><span class="nt">scaling</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rps</span>
 <span class="w">      </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
-<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.6.2</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.8.0</span>
 <span class="w">    </span><span class="nt">commands</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">export ETCD_ENDPOINTS=http://${{ groups[0].replicas[0].IP_ADDRESS }}:2379</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">export VLLM_NIXL_SIDE_CHANNEL_HOST=$DSTACK_MASTER_NODE_IP</span>
@@ -5035,6 +5049,7 @@ Dynamo with PD disaggregation and vLLM workers.</p>
 <span class="w">          </span><span class="no">--disaggregation-mode prefill \</span>
 <span class="w">          </span><span class="no">--kv-transfer-config '{"kv_connector":"NixlConnector","kv_role":"kv_producer"}' \</span>
 <span class="w">          </span><span class="no">--kv-events-config '{"publisher":"zmq","topic":"kv-events","endpoint":"tcp://*:20080","enable_kv_cache_events":true}'</span>
+<span class="w">    </span><span class="nt">worker</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H200</span>
 <span class="w">      </span><span class="nt">disk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200GB..</span>
@@ -5044,7 +5059,7 @@ Dynamo with PD disaggregation and vLLM workers.</p>
 <span class="w">    </span><span class="nt">scaling</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rps</span>
 <span class="w">      </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
-<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.6.2</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.8.0</span>
 <span class="w">    </span><span class="nt">commands</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">export ETCD_ENDPOINTS=http://${{ groups[0].replicas[0].IP_ADDRESS }}:2379</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">export VLLM_NIXL_SIDE_CHANNEL_HOST=$DSTACK_MASTER_NODE_IP</span>
@@ -5054,6 +5069,7 @@ Dynamo with PD disaggregation and vLLM workers.</p>
 <span class="w">          </span><span class="no">--max-model-len 65536 \</span>
 <span class="w">          </span><span class="no">--disaggregation-mode decode \</span>
 <span class="w">          </span><span class="no">--kv-transfer-config '{"kv_connector":"NixlConnector","kv_role":"kv_consumer"}'</span>
+<span class="w">    </span><span class="nt">worker</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H200</span>
 <span class="w">      </span><span class="nt">disk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200GB..</span>
@@ -5074,7 +5090,9 @@ Dynamo with PD disaggregation and vLLM workers.</p>
   <a href="../../../concepts/services/#replica-groups"><code>${{ groups[0].replicas[0].IP_ADDRESS }}</code></a>.</li>
 <li><code>frontend</code> runs the Dynamo frontend, which serves the OpenAI-compatible API and routes requests to the workers
   based on KV cache overlap. Because the group sets <code>router</code>, <code>dstack</code> sends the service traffic to it.</li>
-<li><code>prefill-worker</code> and <code>decode-worker</code> run vLLM. The prefill workers pass the KV cache to the decode workers over NIXL.</li>
+<li><code>prefill-worker</code> and <code>decode-worker</code> run vLLM. The prefill workers pass the KV cache to the decode workers over NIXL.
+  Because the groups set <a href="../../../concepts/services/#router"><code>worker</code></a>, a rolling deployment stops an old worker
+  only once the frontend routes requests to its replacement.</li>
 </ul>
 <blockquote>
 <p>With the <code>dynamo</code> router, you can use SGLang, vLLM, and TensorRT-LLM prefill and decode workers.</p>
@@ -5250,18 +5268,9 @@ Dynamo with PD disaggregation and vLLM workers.</p>
       <div class="tx-footer__right-side">
         <div class="tx-footer__section">
           <div class="tx-footer__section-title">Documentation</div>
-          <a href="/docs/installation" class="tx-footer__section-link">Getting started</a>
-          <a href="/docs/concepts/backends/" class="tx-footer__section-link">Concepts</a>
-          <a href="/docs/guides/protips/" class="tx-footer__section-link">Guides</a>
-          <a href="/docs/reference/dstack.yml/dev-environment/" class="tx-footer__section-link">Reference</a>
-        </div>
-
-        <div class="tx-footer__section">
-          <div class="tx-footer__section-title">Examples</div>
-          <a href="/docs/examples/training/trl/" class="tx-footer__section-link">Training</a>
-          <a href="/docs/examples/clusters/aws/" class="tx-footer__section-link">Clusters</a>
-          <a href="/docs/examples/inference/sglang/" class="tx-footer__section-link">Inference</a>
-          <a href="/docs/examples/accelerators/amd/" class="tx-footer__section-link">Accelerators</a>
+          <a href="/docs/" class="tx-footer__section-link">dstack</a>
+          <a href="/docs/factory/" class="tx-footer__section-link">dstack Factory</a>
+          <a href="/docs/sky/" class="tx-footer__section-link">dstack Sky</a>
         </div>
 
         <div class="tx-footer__section">

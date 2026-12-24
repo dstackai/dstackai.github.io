@@ -219,6 +219,8 @@
     
       
     
+      
+    
     
     
     
@@ -287,6 +289,18 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack Factory</span>
                 <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
+              </span>
+            </a>
+          
+            
+              <div class="gs-rail__group">Hosted by us</div>
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/sky/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Sky</span>
+                <span class="gs-opt__desc">Unified access to GPU clouds. Better prices and one billing.</span>
               </span>
             </a>
           
@@ -4954,7 +4968,9 @@ Options:
 <span class="w">                        </span>The<span class="w"> </span>private<span class="w"> </span>SSH<span class="w"> </span>key<span class="w"> </span>path<span class="w"> </span><span class="k">for</span><span class="w"> </span>SSH<span class="w"> </span>tunneling
 <span class="w">  </span>--logs<span class="w">                </span>Print<span class="w"> </span>run<span class="w"> </span>logs<span class="w"> </span>as<span class="w"> </span>they<span class="w"> </span>follow
 <span class="w">  </span>--host<span class="w"> </span>HOST<span class="w">           </span>Local<span class="w"> </span>address<span class="w"> </span>to<span class="w"> </span>bind.<span class="w"> </span>Defaults<span class="w"> </span>to<span class="w"> </span>localhost.
-<span class="w">  </span>-p,<span class="w"> </span>--port<span class="w"> </span>MAPPING<span class="w">    </span>Port<span class="w"> </span>mapping<span class="w"> </span>overrides
+<span class="w">  </span>-p,<span class="w"> </span>--port<span class="w"> </span>MAPPING<span class="w">    </span>Port<span class="w"> </span>or<span class="w"> </span>mapping<span class="w"> </span>to<span class="w"> </span>forward,<span class="w"> </span>e.g.<span class="w"> </span><span class="m">8888</span><span class="w"> </span>or<span class="w"> </span><span class="m">18888</span>:8888.
+<span class="w">                        </span>Can<span class="w"> </span>be<span class="w"> </span>any<span class="w"> </span>container<span class="w"> </span>port,<span class="w"> </span>not<span class="w"> </span>only<span class="w"> </span>the<span class="w"> </span>configured
+<span class="w">                        </span>ones.
 <span class="w">  </span>--replica<span class="w"> </span>REPLICA<span class="w">     </span>The<span class="w"> </span>replica<span class="w"> </span>number.<span class="w"> </span>Defaults<span class="w"> </span>to<span class="w"> </span>any<span class="w"> </span>running<span class="w"> </span>replica.
 <span class="w">  </span>--job<span class="w"> </span>JOB<span class="w">             </span>The<span class="w"> </span>job<span class="w"> </span>number<span class="w"> </span>inside<span class="w"> </span>the<span class="w"> </span>replica.<span class="w"> </span>Defaults<span class="w"> </span>to<span class="w"> </span><span class="m">0</span>.
 <span class="w">  </span>--since<span class="w"> </span>SINCE<span class="w">         </span>Show<span class="w"> </span>only<span class="w"> </span>logs<span class="w"> </span>newer<span class="w"> </span>than<span class="w"> </span>the<span class="w"> </span>specified<span class="w"> </span>date.<span class="w"> </span>Can<span class="w"> </span>be<span class="w"> </span>a
@@ -5091,18 +5107,9 @@ If the run was submitted with <code>dstack apply --ssh-identity</code>, pass the
       <div class="tx-footer__right-side">
         <div class="tx-footer__section">
           <div class="tx-footer__section-title">Documentation</div>
-          <a href="/docs/installation" class="tx-footer__section-link">Getting started</a>
-          <a href="/docs/concepts/backends/" class="tx-footer__section-link">Concepts</a>
-          <a href="/docs/guides/protips/" class="tx-footer__section-link">Guides</a>
-          <a href="/docs/reference/dstack.yml/dev-environment/" class="tx-footer__section-link">Reference</a>
-        </div>
-
-        <div class="tx-footer__section">
-          <div class="tx-footer__section-title">Examples</div>
-          <a href="/docs/examples/training/trl/" class="tx-footer__section-link">Training</a>
-          <a href="/docs/examples/clusters/aws/" class="tx-footer__section-link">Clusters</a>
-          <a href="/docs/examples/inference/sglang/" class="tx-footer__section-link">Inference</a>
-          <a href="/docs/examples/accelerators/amd/" class="tx-footer__section-link">Accelerators</a>
+          <a href="/docs/" class="tx-footer__section-link">dstack</a>
+          <a href="/docs/factory/" class="tx-footer__section-link">dstack Factory</a>
+          <a href="/docs/sky/" class="tx-footer__section-link">dstack Sky</a>
         </div>
 
         <div class="tx-footer__section">

@@ -145,7 +145,7 @@ The `service` configuration type allows running [services](../../concepts/servic
 ###### `docker` - (Optional) `bool` Use the docker-in-docker image for this group (injects `start-dockerd` and runs privileged). Mutually exclusive with group-level `image`, `python`, and `nvcc`.. { #docker data-toc-label='docker' class='reference-item' }
 ###### `privileged` - (Optional) `bool` Run replicas in this group in privileged mode.. { #privileged data-toc-label='privileged' class='reference-item' }
 ###### [`router`](#router) - (Optional) `object` When set, replicas in this group run the in-service HTTP router (e.g. SMG). { #_router data-toc-label='router' class='reference-item' }
-###### `worker` - (Optional) `true` Whether replicas in this group are workers that `dstack` registers with the router. Only supported with the `smg` router. If no group sets `worker`, all groups except the router group are workers. { #worker data-toc-label='worker' class='reference-item' }
+###### `worker` - (Optional) `true` Whether replicas in this group are workers. A worker replica is ready only once every router replica routes requests to it. With the `smg` router, `dstack` registers workers with the router, and if no group sets `worker`, all groups except the router group are workers. With the `dynamo` router, only the groups that set `worker` are workers. { #worker data-toc-label='worker' class='reference-item' }
 
 
 ##### `groups[n].router` { #router data-toc-label="router" }

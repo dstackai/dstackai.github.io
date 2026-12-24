@@ -214,6 +214,8 @@
     
       
     
+      
+    
     
     
     
@@ -282,6 +284,18 @@
               <span class="gs-opt__body">
                 <span class="gs-opt__name">dstack Factory</span>
                 <span class="gs-opt__desc">A multi-tenant orchestration stack for AI labs, data centers, and AI token factories.</span>
+              </span>
+            </a>
+          
+            
+              <div class="gs-rail__group">Hosted by us</div>
+            
+            
+            <a class="gs-opt gs-opt--row" role="menuitem" tabindex="-1" href="/docs/sky/">
+              <span class="gs-opt__ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+              <span class="gs-opt__body">
+                <span class="gs-opt__name">dstack Sky</span>
+                <span class="gs-opt__desc">Unified access to GPU clouds. Better prices and one billing.</span>
               </span>
             </a>
           
@@ -5852,7 +5866,7 @@ which worker serves each request based on routing policy.</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frontend</span>
 <span class="w">    </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">    </span><span class="c1"># The vLLM image provides vLLM's GLM tool call and reasoning parsers</span>
-<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.6.2</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.8.0</span>
 <span class="w">    </span><span class="nt">commands</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">export ETCD_ENDPOINTS=http://${{ groups[0].replicas[0].IP_ADDRESS }}:2379</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">|</span>
@@ -5870,7 +5884,7 @@ which worker serves each request based on routing policy.</p>
 
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">worker</span>
 <span class="w">    </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
-<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.6.2</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.8.0</span>
 <span class="w">    </span><span class="nt">commands</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">export ETCD_ENDPOINTS=http://${{ groups[0].replicas[0].IP_ADDRESS }}:2379</span>
 <span class="w">      </span><span class="c1"># vLLM binds the KV events endpoint only if it's a wildcard address, otherwise it connects</span>
@@ -5879,6 +5893,7 @@ which worker serves each request based on routing policy.</p>
 <span class="w">          </span><span class="no">--model $MODEL_ID \</span>
 <span class="w">          </span><span class="no">--max-model-len 65536 \</span>
 <span class="w">          </span><span class="no">--kv-events-config '{"publisher":"zmq","topic":"kv-events","endpoint":"tcp://*:20080","enable_kv_cache_events":true}'</span>
+<span class="w">    </span><span class="nt">worker</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H200</span>
 <span class="w">      </span><span class="nt">disk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200GB..</span>
@@ -5944,6 +5959,26 @@ A worker replica is ready only once every router replica routes requests to it, 
 <span class="w">    </span><span class="c1"># ...</span>
 </code></pre></div>
 <p>A rolling deployment cannot change whether an existing group is a worker. Note that setting <code>worker</code> on any group, including a new one, makes the groups that don't set it non-workers.</p>
+</details>
+<details class="info">
+<summary>Dynamo workers</summary>
+<p>With the Dynamo router, set <code>worker: true</code> on the groups that run workers. A worker replica is then ready only once every router replica routes requests to it, so a <a href="#rolling-deployment">rolling deployment</a> stops an old worker only after the router routes requests to its replacement. This requires Dynamo 1.7.0 or later. With earlier versions, a worker replica is ready once every router replica discovers it.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">groups</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">etcd</span>
+<span class="w">    </span><span class="c1"># ...</span>
+
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frontend</span>
+<span class="w">    </span><span class="nt">router</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dynamo</span>
+<span class="w">    </span><span class="c1"># ...</span>
+
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">worker</span>
+<span class="w">    </span><span class="nt">worker</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="c1"># ...</span>
+</code></pre></div>
+<p>To match router workers to replicas, <code>dstack</code> reads the worker ID from the metrics of the Dynamo system server, so it sets <code>DYN_SYSTEM_PORT</code> to the service <code>port</code> in worker groups. Dynamo rejects system ports above 32767, so the service <code>port</code> must be 32767 or lower.</p>
+<p>If a new worker's model configuration differs from that of the current workers, for example, in <code>--max-model-len</code>, the router routes requests to it only once all current workers are gone. <code>dstack</code> considers such a worker ready right away, so that the rolling deployment can replace the current workers, and reports it with an event. Until the last current worker stops, only the current workers serve requests. Once it stops, requests fail until the router notices that it's gone and switches to the new workers, which can take about 30 seconds. Each worker group, such as prefill or decode workers, switches separately, so with several groups requests can fail for longer, until the last group switches.</p>
+<p>A rolling deployment can set <code>worker</code> on an existing group, but cannot unset it.</p>
 </details>
 <p><a href="../../reference/dstack.yml/service/#groups"><code>groups</code></a> and top-level <a href="../../reference/dstack.yml/service/#replicas"><code>replicas</code></a> are mutually exclusive. If <code>groups</code> is set, top-level <code>resources</code> is ignored. Set <code>resources</code> in each group.</p>
 <blockquote>
@@ -6062,7 +6097,7 @@ the index of the replica within that group.</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">frontend</span>
 <span class="w">    </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">    </span><span class="c1"># The vLLM image provides vLLM's GLM tool call and reasoning parsers</span>
-<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.6.2</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.8.0</span>
 <span class="w">    </span><span class="nt">commands</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">export ETCD_ENDPOINTS=http://${{ groups[0].replicas[0].IP_ADDRESS }}:2379</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">|</span>
@@ -6081,7 +6116,7 @@ the index of the replica within that group.</p>
 <span class="w">  </span><span class="c1"># Only prefill workers publish KV events, as Dynamo's decode routing ignores prefix overlap</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prefill-worker</span>
 <span class="w">    </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
-<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.6.2</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.8.0</span>
 <span class="w">    </span><span class="nt">commands</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">export ETCD_ENDPOINTS=http://${{ groups[0].replicas[0].IP_ADDRESS }}:2379</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">export VLLM_NIXL_SIDE_CHANNEL_HOST=$DSTACK_MASTER_NODE_IP</span>
@@ -6093,13 +6128,14 @@ the index of the replica within that group.</p>
 <span class="w">          </span><span class="no">--disaggregation-mode prefill \</span>
 <span class="w">          </span><span class="no">--kv-transfer-config '{"kv_connector":"NixlConnector","kv_role":"kv_producer"}' \</span>
 <span class="w">          </span><span class="no">--kv-events-config '{"publisher":"zmq","topic":"kv-events","endpoint":"tcp://*:20080","enable_kv_cache_events":true}'</span>
+<span class="w">    </span><span class="nt">worker</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H200</span>
 <span class="w">      </span><span class="nt">disk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200GB..</span>
 
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decode-worker</span>
 <span class="w">    </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
-<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.6.2</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvcr.io/nvidia/ai-dynamo/vllm-runtime:1.8.0</span>
 <span class="w">    </span><span class="nt">commands</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">export ETCD_ENDPOINTS=http://${{ groups[0].replicas[0].IP_ADDRESS }}:2379</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">export VLLM_NIXL_SIDE_CHANNEL_HOST=$DSTACK_MASTER_NODE_IP</span>
@@ -6109,6 +6145,7 @@ the index of the replica within that group.</p>
 <span class="w">          </span><span class="no">--max-model-len 65536 \</span>
 <span class="w">          </span><span class="no">--disaggregation-mode decode \</span>
 <span class="w">          </span><span class="no">--kv-transfer-config '{"kv_connector":"NixlConnector","kv_role":"kv_consumer"}'</span>
+<span class="w">    </span><span class="nt">worker</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">H200</span>
 <span class="w">      </span><span class="nt">disk</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200GB..</span>
@@ -7173,7 +7210,7 @@ Update<span class="w"> </span>the<span class="w"> </span>run?<span class="w"> </
 
 </div>
 
-<p>If approved, <code>dstack</code> gradually updates the service replicas. To update a replica, <code>dstack</code> starts a new replica, waits for it to become <code>running</code> and for all of its <a href="#probes">probes</a> to pass, then terminates the old replica. For a worker behind an <a href="#router">SMG router</a>, <code>dstack</code> also waits until every router replica routes requests to the new replica. This process is repeated for each replica, one at a time.</p>
+<p>If approved, <code>dstack</code> gradually updates the service replicas. To update a replica, <code>dstack</code> starts a new replica, waits for it to become <code>running</code> and for all of its <a href="#probes">probes</a> to pass, then terminates the old replica. For a <a href="#router">worker</a> behind an SMG or Dynamo router, <code>dstack</code> also waits until every router replica routes requests to the new replica. This process is repeated for each replica, one at a time.</p>
 <p>You can track the progress of rolling deployment in both <code>dstack apply</code> and <code>dstack ps</code>.
 Older replicas have lower <code>deployment</code> numbers; newer ones have higher.</p>
 <!--
@@ -7345,18 +7382,9 @@ Pass <code>--diagnose</code> or <code>-d</code> to view diagnostic logs, which c
       <div class="tx-footer__right-side">
         <div class="tx-footer__section">
           <div class="tx-footer__section-title">Documentation</div>
-          <a href="/docs/installation" class="tx-footer__section-link">Getting started</a>
-          <a href="/docs/concepts/backends/" class="tx-footer__section-link">Concepts</a>
-          <a href="/docs/guides/protips/" class="tx-footer__section-link">Guides</a>
-          <a href="/docs/reference/dstack.yml/dev-environment/" class="tx-footer__section-link">Reference</a>
-        </div>
-
-        <div class="tx-footer__section">
-          <div class="tx-footer__section-title">Examples</div>
-          <a href="/docs/examples/training/trl/" class="tx-footer__section-link">Training</a>
-          <a href="/docs/examples/clusters/aws/" class="tx-footer__section-link">Clusters</a>
-          <a href="/docs/examples/inference/sglang/" class="tx-footer__section-link">Inference</a>
-          <a href="/docs/examples/accelerators/amd/" class="tx-footer__section-link">Accelerators</a>
+          <a href="/docs/" class="tx-footer__section-link">dstack</a>
+          <a href="/docs/factory/" class="tx-footer__section-link">dstack Factory</a>
+          <a href="/docs/sky/" class="tx-footer__section-link">dstack Sky</a>
         </div>
 
         <div class="tx-footer__section">
